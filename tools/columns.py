@@ -1,6 +1,5 @@
 """index.html, the live page, from data/book.html (what build.py makes): python3 tools/columns.py. Three columns on a desktop: each chapter gets one title that stays on screen, and the contents page becomes the menu."""
 import hashlib, re, pathlib
-from method import square
 R = pathlib.Path(__file__).resolve().parent.parent
 h = (R / 'tools/data/book.html').read_text()
 h = h.replace('<link rel="stylesheet" href="style.css">', '<link rel="stylesheet" href="style.css">\n<link rel="stylesheet" href="columns.css">', 1)
@@ -107,7 +106,6 @@ for s in secs:
         s = '<div class="two">\n<section class="f run w500 s9 alt" lang="en" id="p55-en" style="--l:12">\n' + en + '\n</section>\n' + s + '\n</div>'
     if 'The state verdict was exact' in s: s = s.replace('<section ', '<section id="verdict" ', 1)
     if 'What set the bootleg apart' in s: s = s.replace('<section ', '<section data-after="verdict" ', 1)   # on phones it goes on from there, not between two figures
-    if 'id="p11"' in s: s = f'<section id="method">{square()}</section>'   # the book's list of stages, drawn
     if 'id="p59"' in s: s, n = re.subn(r'Exiting the Universality Castle', '<span class="ph">3\u2002</span>Exiting the Universality Castle', s, count=1); assert n == 1
     if 'id="p72"' in s: s = COLOPHON + '\n' + s   # before "The end!"
     if (f := re.search(r'id="([^"]*)"', s)) and f[1] in FIGS: s = figure(s, FIGS[f[1]])
