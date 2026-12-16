@@ -66,6 +66,16 @@ def figure(s, labs):
     s, n = re.subn(r'(<span class="l[^"]*">)((?:Fig\.? \d\.\d\w?|Plate [AB])\.?(?: [–—])? ?)', r'\1<span class="noph">\2</span>', s); assert n == (2 if labs[:1] == ['Plate A'] else 1), labs
     return s
 
+# figures drawn for the page: the paragraph each follows, by its first words, and its pictures (file, width, height, what it shows, words under it)
+def ill(*pics): return ''.join(f'<div><img src="img/{f}.svg" width="{w}" height="{h}" loading="lazy" alt="{alt}"><p>{cap}</p></div>' for f, w, h, alt, cap in pics)
+NN = lambda name, file, d: (f'nn-{file}', 460, 516, f'Latin n over Cyrillic н in {name}', f'{name} <span>{d}</span>')
+LETTERS = {
+    'p42': [('>Unique', ill(('rings', 600, 851, 'The letters of Latin and Cyrillic in three rings: identical, similar and unique', 'Both alphabets in three rings. A shared outline stands once.')))],
+    'p48': [('>Weight refers', ill(('l-pragmatica', 474, 513, 'Cyrillic л in Pragmatica', 'Pragmatica: the diagonal 82, the stem 88.')).replace('<div>', '<div class="one">')),
+            ('>Proportion is', ill(NN('Pragmatica', 'pragmatica', '−2'), NN('Europa Prima', 'europa', '+3'), NN('GT Eesti', 'eesti', '+11'), NN('Zerko', 'zerko', '−1'))),
+            ('>Featural', ill(('cuts-eesti', 1816, 893, 'з, c, s, j and t in GT Eesti Display', 'GT Eesti Display: one cut through both scripts.')))],
+    'p54': [('>Following Walter', ill(('space', 1000, 920, 'The space between letters in Latin and Cyrillic, sharp to blurred', 'The space between letters in Latin and Cyrillic, sharp to blurred.')))]}
+
 out, open_ = [OPEN], False
 for s in secs:
     titles = list(TITLE.finditer(s)) if 'run' in s.split('>')[0] else []
@@ -99,6 +109,8 @@ for s in secs:
         (de, uk), (en, bg) = text(s), text(by_id['p29'])
         for f, l, name in ((de, 'de', 'German'), (uk, 'uk', 'Ukrainian')): s = s.replace(f, named(f, l, name))
         s = s.replace('</section>', ''.join(re.sub(r' id="f\d+" class="', ' class="wide ', named(f, l, name)) for f, l, name in ((en, 'en', 'English'), (bg, 'bg', 'Bulgarian'))) + '</section>')
+    for start, pics in LETTERS.get((re.search(r'id="(\w+)"', s) or [0, ''])[1], ()):   # the letter figures follow the paragraph that speaks of them
+        i = s.index(start); j = s.index('</p>', i) + 4; s = s[:j] + '\n<figure class="ill">' + pics + '</figure>' + s[j:]
     if 'id="p55"' in s:   # the translated passage of 2.4 stands beside its English, repeated here without its notes
         en = re.sub(r'<span class="side fnote[^>]*>(?:\s*<span[^>]*>(?:(?!</?span).)*</span>)*\s*</span>|<a class="fn".*?</a>', '', by_id['p54'], flags=re.S)
         en = en[en.index('Anna Khorash supports'):en.index('All four sit inside')]
