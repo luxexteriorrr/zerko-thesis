@@ -5,6 +5,17 @@ from collections import Counter
 from nav import NAV, TRANSLATIONS, LANG_Y, TOC
 src = sys.argv[1]
 D = json.load(open(f'{src}/pages.json')); PICS = json.load(open(f'{src}/images.json'))
+
+# slips in the InDesign file, put right here: page, as set, corrected, how many lines
+for page, old, new, n in (('8', 'utilisied', 'utilised', 1), ('24', '( fig.', '(fig.', 1), ('28', 'Ukranian', 'Ukrainian', 1), ('29', 'Bulgrian', 'Bulgarian', 1),
+        ('30', 'easiy', 'easily', 1), ('37', 'puncutation', 'punctuation', 1), ('39', 'puncutation', 'punctuation', 1), ('42', 'its visible', "it's visible", 1),
+        ('54', 'compensate[5]', 'compensate', 1), ('57', '*Schurnalnaja Rublenaja*', 'Schurnalnaja Rublenaja', 1), ('57', 'Kategorie„ ', 'Kategorie „', 1),
+        ('63', 'criptic', 'cryptic', 1), ('64', '. .\r', '.\r', 2), ('69', 'AK [51:15] ', '', 1)):
+    hit = [l for p in D if p['page'] == page for o in p['items'] for l in o.get('lines') or [] if old in l['c']]
+    assert len(hit) == n, (page, old, len(hit))
+    for l in hit:
+        at = l['i'] + l['c'].index(old); d = len(new) - len(old); l['c'] = l['c'].replace(old, new, 1)
+        for r in l['r']: r[0] += d * (r[0] > at); r[1] += d * (r[1] > at)
 W = {'Thin': 100, 'Light': 300, 'Regular': 400, 'Medium': 500, 'Bold': 700, 'Black': 900}
 COL = {'Black': '', 'R=0 G=0 B=0': 'k0', 'Blue': 'blue', 'Brown 2': 'brown', 'Pink': 'pink', 'Cream': 'cream'}
 LANG = {'Ukrainian': 'uk', 'Russian': 'ru', 'Bulgarian': 'bg', 'German': 'de'}
