@@ -1,17 +1,23 @@
-"""The nine stages of the book's p. 11 as parts of one square, for columns.py. They run clockwise from the top."""
+"""A way of working on a second script, as parts of one square, for columns.py. The parts run clockwise from the top."""
 import math
-# words, x, anchor, height of the first line: t hangs from the top, b stands on the foot; left and right share their lines
-STAGES = [
-    (['I.', 'Rationale'], 312, 'start', 't'), (['II.', 'Typeface', 'as instrument'], 588, 'end', 165), (['III.', 'Study', 'of the form'], 588, 'end', 328),
-    (['IV.', 'Understanding', 'parity'], 588, 'end', 'b'), (['V.', 'Designing', 'the process'], 300, 'middle', 'b'), (['VI.', 'Making'], 12, 'start', 'b'),
-    (['VII.', 'Testing,', 'applications'], 12, 'start', 328), (['VIII.', 'Reflection'], 12, 'start', 165), (['IX.', 'Beyond the', 'script pairing'], 288, 'end', 't')]
+# word, x, anchor, height of the numeral's line: t hangs from the top, b stands on the foot; left and right share their lines
+STAGES = [('Usage', 312, 'start', 't'), ('Sources', 588, 'end', 175), ('History', 588, 'end', 348), ('Languages', 588, 'end', 'b'), ('Comparison', 300, 'middle', 'b'),
+          ('Tools', 12, 'start', 'b'), ('Drawing', 12, 'start', 348), ('Proofing', 12, 'start', 175), ('Next script', 288, 'end', 't')]
+NUMERALS = 'I. II. III. IV. V. VI. VII. VIII. IX.'.split()
+ADDED = ()   # parts filled in black, for example what a second script adds: ('Sources', 'History', 'Comparison', 'Tools')
 
-def square():
-    rays, words = '', ''
-    for k, (lines, x, anchor, y) in enumerate(STAGES):
-        a = math.radians(360 / len(STAGES) * k); dx, dy = math.sin(a), -math.cos(a); r = 300 / max(abs(dx), abs(dy))
-        rays += f'M300 300L{300 + r * dx:.2f} {300 + r * dy:.2f}'
-        top = {'t': '12px + .74em', 'b': f'588px - {(len(lines) - 1) * 1.2}em'}.get(y, f'{y}px')
-        words += f'<text text-anchor="{anchor}" style="transform: translate({x}px, calc({top}))">' + ''.join(f'<tspan x="0" dy="{1.2 * bool(i)}em">{l}</tspan>' for i, l in enumerate(lines)) + '</text>'
-    label = 'The thesis as nine parts of one square: ' + '; '.join(' '.join(s[0]) for s in STAGES)
-    return f'<svg viewBox="0 0 600 600" role="img" aria-label="{label}"><path d="M0 0H600V600H0Z{rays}"/>{words}</svg>'
+def edge(a):
+    """Where the ray at this angle meets the square."""
+    dx, dy = math.sin(math.radians(a)), -math.cos(math.radians(a)); r = 300 / max(abs(dx), abs(dy))
+    return f'{300 + r * dx:.2f} {300 + r * dy:.2f}'
+
+def square(added=ADDED):
+    fills = rays = words = ''
+    for k, (n, (word, x, anchor, y)) in enumerate(zip(NUMERALS, STAGES)):
+        a = 360 / len(STAGES) * k; b = a + 360 / len(STAGES)
+        rays += f'M300 300L{edge(a)}'
+        if word in added: fills += f'<path class="on" d="M300 300L{"L".join(edge(c) for c in [a, *(c for c in (45, 135, 225, 315) if a < c < b), b])}Z"/>'
+        top = {'t': '12px + .74em', 'b': '588px - 1.2em'}.get(y, f'{y}px')
+        words += f'<text{" class=on" if word in added else ""} text-anchor="{anchor}" style="transform: translate({x}px, calc({top}))"><tspan x="0">{n}</tspan><tspan x="0" dy="1.2em">{word}</tspan></text>'
+    label = 'A way of working in nine parts: ' + '; '.join(s[0] for s in STAGES)
+    return f'<svg viewBox="0 0 600 600" role="img" aria-label="{label}">{fills}<path d="M0 0H600V600H0Z{rays}"/>{words}</svg>'
