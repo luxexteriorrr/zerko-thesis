@@ -1,4 +1,4 @@
-/* three columns for the desktop: titles and captions | text | notes. Loaded after style.css */
+/* three columns for the desktop: titles and captions | text | notes. What every width shares, then tablets and phones, stand at the end. Loaded after style.css */
 @media (min-width: 1000px) {
   /* --B the block, --left and --notes share what the text leaves; the notes stop short of Menu, which has no fill */
   body { overflow-x: clip; }   /* trailing spaces on the number pages */
@@ -36,9 +36,6 @@
   .run > .hang.hang { text-indent: calc(-1 * var(--col)); }   /* starts on the titles' edge, as in the book */
   .run > .lead { text-indent: 0; max-width: calc(var(--col) + var(--tw)); text-wrap: pretty; }   /* 2.3 opens across both columns, under its title, and ends on the text's edge */
 
-  /* translations: one language at a time, in the same place and the same setting */
-  .ch:not([data-on]) .cb > [data-l] ~ [data-l], .ch:not([data-on]) > .alt, .out, #p13, #p63 { display: none; }
-  .langs button[aria-pressed=true] { color: var(--ink); } .langs button { margin-right: 1em; } .langs button:hover { color: var(--ink); }
 
   /* the passage of 2.4 in English and Russian, then 2.1 in Russian and German: the pictures' two columns, every line level with the one beside it */
   .two { display: grid; grid-template-columns: 1fr 1fr; align-items: start; column-gap: calc(11.99 * var(--u)); margin-left: var(--col); }
@@ -55,12 +52,8 @@
   #p50 p:nth-child(1) { grid-area: 2 / 1; } #p50 p:nth-child(2) { grid-area: 2 / 2; } #p50 p:nth-child(3) { grid-area: 4 / 1; } #p50 p:nth-child(5) { grid-area: 4 / 2; } #p50 p:nth-child(4) { grid-area: 6 / 1; }
   #p50 > .f:nth-child(2) { grid-area: 1 / 1; } #p50 > .f:nth-child(3) { grid-area: 1 / 2; } #p50 > .f:nth-child(4) { grid-area: 3 / 1; } #p50 > .f:nth-child(7) { grid-area: 3 / 2; } #p50 > .f:nth-child(6) { grid-area: 5 / 1; } #p50 > .f:is(:nth-child(4), :nth-child(6), :nth-child(7)) { margin-top: calc(28 * var(--u)); }
 
-  /* the research question: upright in its place in the Introduction, set like the opening of 2.3; it replaces the rotated page */
-  #p9, #p11, #p32, #p58, .cut, .ch:has(> #p7) { display: none; }
-  :is(#p33, #p34, #p35, #p36, #p37, #p38, #p39, #p40, #p41) { display: none; }   /* Zerko's specimen pages in 2.1: out for now, with #p32 above; take a page off this list to bring it back */
 
   /* the menu is the table of contents, set as on its page: title in the left column, entries on the text's edge */
-  #menu ul.old { display: none; } #menu > .m { z-index: 1; }   /* above the contents, which reach under it in narrow windows */
   .toc { position: relative; width: var(--B); margin: 0 auto; padding: var(--pin) 0 40px; font-weight: 500; font-size: calc(9 * var(--u)); line-height: calc(12.75 * var(--u)); }
   #menu .toc p { position: absolute; margin: 0; font-weight: 700; font-size: calc(9.6 * var(--u)); } #menu .toc ul { padding: 0 0 0 var(--col); }
   #menu .toc .i1 { padding-left: calc(36 * var(--u)); } .toc .dim { opacity: .6; } .toc .dim:hover { opacity: 1; }
@@ -106,10 +99,89 @@
   .pg .f.s9-6 { font-size: calc(9.6 * var(--u0)); } .pg .f.s7-5 { font-size: calc(7.5 * var(--u0)); }
   .pg .cap { font-size: calc(7.5 * var(--u0)); line-height: calc(9.375 * var(--u0)); }
 }
-@media (max-width: 999px) { .ct, .toc, .under, .wide, .pic.wide, .lang, .f.run.alt { display: none; }
-  .bar { background: #fff; color: var(--ink); mix-blend-mode: normal; } }   /* the text passes behind the bar, not through it */
-@media (min-width: 701px) { #p1 > h1 { display: none; } }
-@media (max-width: 700px) { #p1 > h1 { margin: 0 0 40px; font: 500 40px/1 Zerko, sans-serif; letter-spacing: -.04em; hyphens: manual; -webkit-hyphens: manual; } }   /* as the research question */
+/* .ph is for phones only, .noph for everything else */
+.ph { display: none; }
+/* every width: what is left out, and one language at a time, in the same place and the same setting */
+#p9, #p11, #p15, #p29, #p32, #p58, .cut, .ch:has(> #p7), #fig1-2 .lab { display: none; }   /* the research question stands in the Introduction */
+:is(#p33, #p34, #p35, #p36, #p37, #p38, #p39, #p40, #p41) { display: none; }   /* Zerko's specimen pages in 2.1: out for now, with #p32 above; take a page off this list to bring it back */
+.ch:not([data-on]) .cb > [data-l] ~ [data-l], .ch:not([data-on]) > .alt, .f.out.out, .out, #p13, #p63 { display: none; }
+.langs button[aria-pressed=true] { color: var(--ink); } .langs button { margin-right: 1em; } .langs button:hover { color: var(--ink); }
+#menu > .m { z-index: 1; }   /* above the contents, which reach under it */
+.toc .dim { opacity: .6; } .toc .dim:hover { opacity: 1; }
+
+/* below the three columns: the text as on the desktop; Russian and German of 2.1 are behind its language buttons, so not repeated after 2.4 */
+@media (max-width: 999px) {
+  .bar { background: #fff; color: var(--ink); mix-blend-mode: normal; }   /* the text passes behind the bar, not through it */
+  #p55-en, .ch:has(#p56) { display: none; }
+  .f, .run > p { hyphens: manual !important; -webkit-hyphens: manual !important; } .run > p { text-align: left; text-wrap: pretty; }
+  .run > .tab, :where(#p5, #p55, [id^="p30-"], #p48, #p54, #p59, .run:not([id])) > p + p { text-indent: 1.45em; } #p5 > .gap, #p5 > .gap ~ p, .run > .side + p, .run > .lead + p { text-indent: 0; }
+  .run > .small.small { font-size: inherit; line-height: inherit; margin-top: 1.3em; padding-left: 0; text-indent: 0; }
+  .ct { display: none; } .ch:has(> [data-l]) > .ct { display: block; } .ch:has(> [data-l]) > .run > .own { display: none; }
+  .alt { --ps: 16px; --pl: 21px; }
+  .covers .pic img { aspect-ratio: .7479; object-fit: contain; object-position: top; } .under { display: block; margin-top: 4px; font: 500 12px/15px Zerko, sans-serif; } .under span { display: none; }
+  :is(#p14, #fig1-4, #fig1-5) .pics { grid-template-columns: 1fr 1fr; align-items: start; } :is(#p14, #fig1-4, #fig1-5) .pic { width: 100%; } #fig1-4 .pics { grid-template-rows: auto 1fr; } #fig1-4 .pic:first-child { grid-row: span 2; }
+  #menu .toc { position: relative; font-weight: 500; } #menu .toc p { margin: 0; font-weight: 700; }
+}
+
+/* tablets: the titles with language buttons stand in the left column, over the room the text keeps for them */
+@media (min-width: 701px) and (max-width: 999px) {
+  .ch { position: relative; } .ch:has(> [data-l]) > .ct { position: absolute; top: 0; left: calc(28.35 * var(--u)); width: calc(var(--lw) * var(--u)); } .cb.run { display: block; width: auto; margin: 0; padding: 0; } .cb > .side { float: none; margin-left: 0; }
+  #menu .toc p { position: absolute; top: 18px; left: max(18px, 50% - 14.73cqw); }
+  /* one paragraph in four languages, two by two from the text's edge */
+  #p28 { height: auto; left: 0; display: grid; grid-template-columns: 1fr 1fr; gap: calc(28 * var(--u)) calc(11.99 * var(--u)); margin-left: calc(var(--ax) * var(--u)); margin-right: 18px; } #p28 > .f:not([lang]) { display: none; } #p28 .wide { order: -1; }
+  #p28 .f.f { position: static; width: auto; margin: 0; font-size: 18px; line-height: 22px; } #p28 .f.f .l { display: inline; white-space: normal; height: auto; margin: 0; word-spacing: 0; line-height: inherit; } #p28 .f.f .h::after { content: none; } #p28 .f.f .lang { display: block; margin-bottom: 4px; font-size: 12px; line-height: 15px; font-weight: 500; }
+  .ch:has(> #p28) > .ct { display: block; position: absolute; top: 0; left: calc(28.35 * var(--u)); width: calc(var(--lw) * var(--u)); }
+}
+
+/* phones */
+@media (max-width: 700px) {
+  /* distances go by lines of the text, 18px: one between what belongs together, two around a picture, three before a chapter */
+  main { padding-top: 18px; --gap: 36px; } .f.run, .f.figs, .pg { padding: 0 18px; margin: 0 0 var(--gap); scroll-margin-top: calc(var(--bar) + 18px); } .f.figs + .f.figs { margin-top: 0; }
+  .pg > .f:last-child { margin-bottom: 0; }
+  /* the text takes the whole width: about 51 characters a line at 402px, the iPhone 17 Pro. --in is the step that only the interview's speakers and the weight names hang in */
+  main { --in: 0px; } #p65 { --in: 36px; } #p53 { --in: max(56px, 15cqw); } .f.run:not(.cb), .run.alt { padding-left: calc(18px + var(--in)); --ps: 15px !important; --pl: 18px !important; } .run > p { font-size: 15px; line-height: 18px; }
+  :root { --body: 500; } .run > p { text-wrap: wrap; font-weight: var(--body); } .run > .lead { font-size: 15px; line-height: 18px; }   /* one size and weight for all running text; no hyphens; with text-wrap: pretty Safari leaves the lines short */
+  .ph, #fig1-2 .lab { display: block; } .noph { display: none !important; }
+  .ch > :is(#p16, #p30).run { padding-top: 0; scroll-margin-top: calc(var(--bar) + 18px); } .ch > :is(#p16, #p30).run > .own.own { display: none; } .ch > #p12.run { margin-bottom: 18px; } .ch:has(> #p12) { display: flex; flex-direction: column; } #p14 { order: -1; } .run > .own .tab, .ct .tab { text-indent: 0; } .run > .own .l { margin: 0; }   /* 1 and 1.1 stand together above the prologue, 2 and 2.1 above the preface, a line before these texts; plates A and B come before chapter 1 */
+  /* English only: no language buttons, no second languages, the verse of 1.1 without its translation */
+  .langs.langs, .ch > [data-l]:not([data-l=en]), .run > .verse { display: none !important; } .ch > [data-l=en][data-l], .ch > #p2[data-l] { display: block !important; } .ch > #p2-en[data-l] { display: none !important; }   /* English throughout; the prologue and Pushkin's verse in Russian */
+  /* the opening screen, in two of the thesis's colours: the abstract, the cover's figure in black over the window until the first scroll or tap, who made it at the foot; the bar takes the same colour over it */
+  #p1, .ch:has(> #p5) { display: none; }
+  #open.run { display: flex; flex-direction: column; min-height: calc(100svh - var(--bar)); margin: -18px 0 var(--gap); padding-top: 18px; padding-bottom: 18px; background: #47657a; color: #eee6d4; } .bar.first { background: #47657a; color: #eee6d4; }
+  #open > p + p { text-indent: 1.45em; } .made { margin-top: auto; padding-top: 36px; font-weight: var(--body); } .made p { margin: 0; }
+  #open img { display: none; position: fixed; z-index: 2; left: 0; top: calc(50svh - 42.5vw); width: 100%; height: 85vw; object-fit: cover; pointer-events: none; } #open.cover img { display: block; }
+  /* for now: Zhukov's two title plates, one word in five languages, the six weights and the translated passage are left out */
+  #p46, #p47, #p50, #p53, .two { display: none !important; } span.ph { display: inline; }
+  /* a chapter's third line is its own, above the title; notes, the quote and what opens chapters 1 and 2 stand one line from their text; the moved paragraph goes straight on */
+  .ch > .run:not(.cb):has(> .own:first-child) { padding-top: 18px; scroll-margin-top: var(--bar); } .run > .side.own { margin-bottom: 18px; } .run > .side.own, .cb > .side.side { font-size: 15px; line-height: 18px; } .run > .side.own:has(+ .own:not(.langs)) { margin-bottom: 0; }
+  .f.run:has(+ .notes), .f.run:has(+ .quote), .quote.pg, #p28.pg { margin-bottom: 18px; } .f.run > .gap.gap, .quote .f .gap.gap { margin-top: 18px; } #verdict.run { margin-bottom: 0; } #verdict + .run.run > p:first-child { text-indent: 1.45em; }
+  /* a paragraph with nothing above it has no indent; the typefaces of 2.1 and the five kinds of sameness in 2.3 stand apart by a line */
+  .f.run > p:first-child { text-indent: 0; }
+  .quote .f.f { --k: 10; font-size: 15px; line-height: 18px; font-weight: 900; text-align: right; }   /* the body's size and tracking, in Black */
+  .run:not(.cb) > .side, #p8 > .hang, .run > .lead { margin-left: calc(-1 * var(--in)); } .figs .caption, #p43 .s7-5 { padding-left: var(--in); } .run > .side .tab .l { margin-left: 0; } .run > .verse.verse { margin-left: 1.45em; } .run > .verse .l, .run > .verse .tab { margin-left: 0; text-indent: 0; }
+  .run .who, .run .who.right { position: absolute; left: calc(-1 * var(--in)); margin: 0; line-height: inherit; } .run > p:has(> .who) { margin-top: 10px; }   /* who speaks */
+  #p53 { display: grid; grid-template-columns: var(--in) 1fr; row-gap: 20px; } #p53 .f { margin: 0; --ps: 15px !important; --pl: 18px !important; } #p53 .s7-5 { grid-column: 1; --ps: 11px !important; } #p53 .s8 { grid-column: 2; } #p53 > :nth-child(2) { display: none; } #p53 { grid-auto-flow: dense; }   /* each weight beside its name; the size named there is the book's */
+  .ch > .ct.ct { display: none; } .ch:has(> [data-l]) > .run > .own { display: block; } .ch:has(> #p28) > .ct.ct { display: block; padding: 18px 18px 0; } .ch:has(> #p28) > .ct .side { margin-bottom: 18px; } .cb.run { display: block; width: auto; margin: 0; padding: 0; } .cb > .side { --ps: 16px; --pl: 21px; }
+  .f.run .fn { padding: 4px 2px; margin: 0 -2px 0 -1px; }   /* a hair space before every note's number */
+  /* the notes, after their chapter, at the captions' size; a number in the text goes to its note, the note's number goes back */
+  .notes .fnote.fnote { display: block; margin: 0 0 4px; padding-left: 2em; text-indent: -2em; font-size: 12px; line-height: 14.4px; } .f.figs, .pg .s7-5 { --pl: 14.4px !important; }   /* the body's 1.2, for notes and captions */ .notes .no { display: inline-block; width: 2em; margin: 0; }
+  .notes .fnote, .fn { scroll-margin-top: calc(var(--bar) + 18px); }
+  /* prose runs on without breaks: a new paragraph is an indent, nothing else */
+  .run > .hang.hang, .run > .lead { margin: 0; } .run > .hang.hang, .run > .hang + p, .run > .lead + p { text-indent: 1.45em; }
+  /* the five kinds of sameness in 2.3 are numbered, the numeral in the paragraph's indent */
+  #p48 { counter-reset: kind; } #p48 > .hang.hang.hang { text-indent: 0; } #p48 > .hang::before { counter-increment: kind; content: counter(kind); display: inline-block; width: 1.45em; }
+  /* chapter 2 opens in English alone, as running text; then one word in five languages, set as on the desktop as far as the width goes */
+  #p28 { scroll-margin-top: calc(var(--bar) + 72px); } #p28 > .f:not([lang=en]), #p28 .lang { display: none; } #p28 .f.f { --ps: 15px !important; --pl: 18px !important; margin: 0; font-weight: var(--body); }
+  #p50 { height: auto; padding: 0 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 10px; } #p50 .keep { display: contents; } #p50 .keep .l { margin: 0; height: auto; font-size: 10.2cqw; line-height: 1.12; text-align: left; --t: 0 !important; }
+  #p50 .f:not(.keep) { position: static; width: auto; font-size: 12px; line-height: 15px; text-align: left; } #p50 > .f:nth-child(5) { display: none; }
+  #p50 p:nth-child(1) { grid-area: 2 / 1; } #p50 p:nth-child(2) { grid-area: 2 / 2; } #p50 p:nth-child(3) { grid-area: 4 / 1; } #p50 p:nth-child(5) { grid-area: 4 / 2; } #p50 p:nth-child(4) { grid-area: 6 / 1; }
+  #p50 > .f:nth-child(2) { grid-area: 1 / 1; } #p50 > .f:nth-child(3) { grid-area: 1 / 2; } #p50 > .f:nth-child(4) { grid-area: 3 / 1; } #p50 > .f:nth-child(7) { grid-area: 3 / 2; } #p50 > .f:nth-child(6) { grid-area: 5 / 1; } #p50 > .f:is(:nth-child(4), :nth-child(6), :nth-child(7)) { margin-top: 18px; }
+  .pics, .pair .pics, .covers .pics { gap: 18px 10px; } #p42 .br + .l { padding-left: 1.45em; } #p52 .caption > div { display: flex; flex-direction: column-reverse; }
+  .bar .m::after, #menu > .m::after { content: ''; position: absolute; inset: -14px -18px; }   /* room for a thumb, 76 by 48 */
+  #menu .toc ul { font-size: 15px; line-height: 18px; letter-spacing: .01em; font-weight: var(--body); }   /* as the running text */
+  .f.figs > .lab { margin: 0 0 -6px; }
+  #menu .toc p { padding: 14px 18px 0; } #menu .toc ul { margin: 0; padding: 18px 18px 40px; } #menu .toc .i1 { padding-left: 1.45em; }
+}
 @media (min-width: 2400px) { main, #menu { --pin: 18px; } }
 /* narrow windows: the thesis title takes two lines, to stay clear of the text */
 @media (min-width: 1000px) and (max-width: 1500px) { .bar .t, #menu .t { width: 9.5em; } main, #menu { --pin: max(64px, 24px + 4vw); } .run, .figs, .pg { scroll-margin-top: var(--pin); } }
