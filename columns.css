@@ -23,6 +23,9 @@
   .ch { position: relative; } .ct { position: absolute; z-index: 1; top: 0; bottom: 0; left: 0; width: var(--col); overflow: clip; pointer-events: none; }
   .cb { position: sticky; top: var(--pin); isolation: isolate; } .cb > .side { pointer-events: auto; } .cb.off { visibility: hidden; } .cb.off > .side { pointer-events: none; } .own { visibility: hidden; }
   .cb::before { content: ''; position: absolute; z-index: -1; inset: calc(-1 * var(--pin)) 0 calc(-3 * var(--u)); background: #fff; }
+  /* white over the thesis title's place, so a title leaving with its chapter goes under it. It waits above the chapter, clipped, until the chapter reaches the top */
+  .ct::before { content: ''; display: block; position: sticky; z-index: 1; top: 0; height: var(--pin); margin-top: calc(-1 * var(--pin)); background: #fff; } .ct:has(.cb.off)::before { visibility: hidden; }
+  .ch:has(> #p65) .ct::before { margin-right: calc(38 * var(--u)); }
   .ch:has(> #p65) .cb::before { right: calc(38 * var(--u)); }   /* KK and AK stay in view */
   .run > .side .tab .l { margin-left: 0; }
 
