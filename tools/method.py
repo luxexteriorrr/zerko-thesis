@@ -20,4 +20,4 @@ def square(added=ADDED):
         top = {'t': '12px + .74em', 'b': '588px - 1.2em'}.get(y, f'{y}px')
         words += f'<text{" class=on" if word in added else ""} text-anchor="{anchor}" style="transform: translate({x}px, calc({top}))"><tspan x="0">{n}</tspan><tspan x="0" dy="1.2em">{word}</tspan></text>'
     label = 'A way of working in nine parts: ' + '; '.join(s[0] for s in STAGES)
-    return f'<svg viewBox="0 0 600 600" role="img" aria-label="{label}">{fills}<path d="M0 0H600V600H0Z{rays}"/>{words}</svg>'
+    return f'<svg viewBox="0 0 600 600" role="img" aria-label="{label}"><path d="{rays}"/>{fills}<path d="M0 0H600V600H0Z"/>{words}</svg>'
