@@ -70,7 +70,7 @@ def figure(s, labs):
 def ill(*pics): return ''.join(f'<div><img src="img/{f}.svg" width="{w}" height="{h}" loading="lazy" alt="{alt}"><p>{cap}</p></div>' for f, w, h, alt, cap in pics)
 NN = lambda name, file, d: (f'nn-{file}', 460, 516, f'Latin n over Cyrillic н in {name}', f'{name} <span>{d}</span>')
 LETTERS = {
-    'p42': [('>Unique', ill(('rings', 600, 851, 'The letters of Latin and Cyrillic in three rings: identical, similar and unique', 'Both alphabets in three rings. A shared outline stands once.')))],
+    'p42': [('>Unique', ill(('rings', 600, 600, 'The letters of Latin and Cyrillic in one circle: identical at the centre, similar around it, unique outside; Latin on the left, Cyrillic on the right', 'The closer to the centre, the more the two scripts share.')))],
     'p48': [('>Weight refers', ill(('l-pragmatica', 474, 513, 'Cyrillic л in Pragmatica', 'Pragmatica: the diagonal 82, the stem 88.')).replace('<div>', '<div class="one">')),
             ('>Proportion is', ill(NN('Pragmatica', 'pragmatica', '−2'), NN('Europa Prima', 'europa', '+3'), NN('GT Eesti', 'eesti', '+11'), NN('Zerko', 'zerko', '−1'))),
             ('>Featural', ill(('cuts-eesti', 1816, 893, 'з, c, s, j and t in GT Eesti Display', 'GT Eesti Display: one cut through both scripts.')))],
