@@ -1,7 +1,8 @@
 """The thesis from InDesign data: python3 build.py <folder with pages.json, images.json, bbox.html> > ../index.html
-Every line keeps the place it has in the InDesign file; on a phone the lines run on as ordinary paragraphs."""
+flow.py sets the text as one column for the web; with --book every line keeps the place it has in the InDesign file."""
 import json, re, sys, html
 from collections import Counter
+from flow import flow
 from nav import NAV, TRANSLATIONS, LANG_Y, TOC
 src = sys.argv[1]
 D = json.load(open(f'{src}/pages.json')); PICS = json.load(open(f'{src}/images.json'))
@@ -191,6 +192,11 @@ def frame(o, page, note, kind=''):
 def BL(base, B):
     return Counter(max([r[3] for r in l['r'] if 'SUPER' not in r[8] or r[2] > 12] or [9.375]) or 14.4 for l in B).most_common(1)[0][0]
 
+def pixels(name):
+    """width and height of a lossy webp, from its header"""
+    d = open(f'{src}/../../img/{name}.webp', 'rb').read(40); assert d[12:16] == b'VP8 ', name
+    return int.from_bytes(d[26:28], 'little') & 0x3fff, int.from_bytes(d[28:30], 'little') & 0x3fff
+
 TARGET = {}; EXT = {}; GAP = 60; MEASURE = '--measure' in sys.argv
 try: FIT = {} if MEASURE else json.load(open(f'{src}/fit.json'))
 except FileNotFoundError: FIT = {}
@@ -215,7 +221,7 @@ WHO = json.load(open(f'{src}/speakers.json')); SAID = set()
 HOME = {o['id']: p['page'] for p in D for o in p['items']}
 ELSEWHERE = {o['prev'] for p in D for o in p['items'] if o.get('prev') in HOME and HOME[o['prev']] != p['page']}   # frames that run on to another page
 
-PAGES = []
+PAGES = []; WEB = '--book' not in sys.argv; FR = {}
 for p in D:
     n = p['page']; note = RUN.setdefault(NOTES.get(n, n), [n, 0]); F = []
     for o in sorted((o for o in p['items'] if not o['m'] and o['t'] == 'TextFrame' and o.get('lines') and o['lines'][0]['c'] not in ('AK', 'KK') and (o['b'][0] < 800 or n in ('14', '15'))), key=lambda o: (o['b'][0], o['b'][1])):
@@ -231,6 +237,7 @@ for p in D:
             F.append(((0, round(b[0]), b[1]), f'<img class="f" style="--fx:{f1(b[1])};--fy:{f1(b[0])};--fw:{f1(b[3]-b[1])}" src="img/{name}.webp" width="{round((b[3]-b[1])*5)}" height="{round((b[2]-b[0])*5)}" loading="lazy" decoding="async" alt="{ALT[n]}">'))
     for o in p['items']:
         if o['t'] == 'EndnoteTextFrame': F += frame(o, n, [n, 0], 'note')
+    X = [(h, *e) for (k, h), e in sorted(zip(F, EXT[n]), key=lambda x: x[0][0])]   # with the height each takes, for the web layout
     F.sort(key=lambda x: x[0])
     cap = ''
     place = lambda a, b: 'right:calc(' + f1(595.28 - b) + '*var(--u))' if a > 400 else 'left:calc(' + f1(a) + '*var(--u))'
@@ -241,13 +248,17 @@ for p in D:
         F.insert(1, (0, f'<nav class="f langs" style="--fx:28.35;--fy:{LANG_Y[n]};--fw:260" aria-label="Translations">' + ' '.join(f'<a href="#{i}" lang="{l}">{t}</a>' for i, l, t in TRANSLATIONS[n]) + '</nav>'))
     if n == '7':   # the printed contents are links here
         for t, to in TOC: F = [(k, re.sub('>' + re.escape(t).replace('\u2002', r'\s+') + r'\s*<', lambda m: f'><a href="#{to}">{m[0][1:-1].strip()}</a><', h, count=1)) for k, h in F]
+    if WEB:
+        new = {m[1]: h for _, h in F if (m := re.search(r'id="f([\d-]+)"', h))}
+        FR[n] = [(new.get((re.search(r'id="f([\d-]+)"', h) or [0, 0])[1], h), *e) for h, *e in X] + [(h, 0, 0) for _, h in F if h.startswith('<nav')] + [(cap, 0, 0)] * bool(cap)
     a = min(e[0] for e in EXT[n]); b = max(e[1] for e in EXT[n])
     PAGES.append(f'<section class="pg" id="p{n}" style="--top:{f1(a)};--h:{f1(b - a + GAP)}">\n' + '\n'.join(x[1] for x in F) + cap + '\n</section>')
+if WEB: PAGES = flow(FR, dict(zip(FR, PAGES)), pixels)
 assert SAID == set(WHO), set(WHO) - SAID
 
 # on a phone, a frame that stands beside its place in the text moves to it: frame, a word it belongs to, what follows that word's block
 BODY = '\n\n'.join(PAGES)
-for f, word, tag in (('f19117', 'На троне вечный', '<p'), ('f2079', 'three decades later', '<p'), ('f2202', 'img/p21a.webp', '<img'), ('f2226', 'img/p21b.webp', '<img')):
+for f, word, tag in (('f19117', 'На троне вечный', '<p'), ('f2079', 'three decades later', '<p'), ('f2202', 'img/p21a.webp', '<img'), ('f2226', 'img/p21b.webp', '<img')) * (not WEB):
     assert BODY.count(word) == 1 and BODY.count(f'id="{f}"') == 1, (f, word)
     i = BODY.rindex(tag, 0, BODY.index(word)); BODY = BODY[:i] + f'{tag} id="by-{f}"' + BODY[i + len(tag):]
     BODY = BODY.replace(f'id="{f}"', f'id="{f}" data-after="by-{f}"')

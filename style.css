@@ -29,13 +29,15 @@ img.f { height: auto; }
 .langs { color: #706d6e; }
 .langs a { margin-right: 1em; }
 
-/* the bar runs the full window; the section name stays on the book's right column */
+/* the bar runs the full window; the section name stands on the text's edge */
 :root { --bar: 64px; }
 .bar, #menu { font: 700 clamp(16px, 1.6vw, 23px)/1.25 Zerko, sans-serif; }
-.bar { position: sticky; top: 0; z-index: 2; background: #fff; height: var(--bar); margin: 0 0 20px; }
+/* no fill: white type in difference reads black on the page and light over dark pictures; it needs body's own white to blend with */
+body { background: #fff; }
+.bar { position: sticky; top: 0; z-index: 2; color: #fff; mix-blend-mode: difference; pointer-events: none; height: var(--bar); margin: 0 0 20px; } .bar > * { pointer-events: auto; } .bar a:hover { color: inherit; }
 .bar .t, .bar .s, .bar .m, #menu .t, #menu .m { position: absolute; top: 18px; }
 .bar .t, #menu .t { left: 18px; }
-.bar .s { left: calc(50% + min(100cqw, var(--max)) * .0053); }
+.bar .s { left: max(50% - min(100cqw, var(--max)) * .1473, 18px + 17.5em); }
 .bar .m, #menu .m { right: 18px; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 :focus-visible { outline: 2px solid #47657a; outline-offset: 3px; }
@@ -91,6 +93,44 @@ i { font-style: normal; display: inline-block; transform: skewX(-12deg); transfo
 .rot p { margin-left: auto; }
 .rot .l { height: auto; width: calc(var(--l) * var(--u)); margin: 0; }
 
+/* the columns of 2.3: a slim left one (--lw), the text from --ax, 351 wide */
+:root { --lw: 169.64; --ax: 209.98; }
+/* the text: one reading column on the right, everything that belongs beside it on the left */
+.run { --col: calc((var(--lw) + 11.99) * var(--u)); position: static; display: flow-root; width: calc(50cqw + min(50cqw, var(--max) / 2) - 28.35 * var(--u) - 18px); margin-left: calc(28.35 * var(--u)); margin-bottom: calc(36 * var(--u)); padding-left: var(--col); scroll-margin-top: var(--bar); }
+.side { float: left; clear: left; width: calc(var(--lw) * var(--u)); margin: 0 0 calc(6 * var(--u)) calc(-1 * var(--col)); font-size: calc(var(--s) * var(--u)); line-height: calc(var(--l) * var(--u)); letter-spacing: calc(var(--k, 0) * 1em / 1000); }
+.verse { margin-top: calc(-48 * var(--u)); }
+/* the text runs up to the Menu button, which has no fill, and breaks its own lines; br marks the breaks that are meant */
+.run > p { max-width: min(351.28 * var(--u), 100% - clamp(58px, 5.6vw, 82px)); text-align: justify; hyphens: auto; -webkit-hyphens: auto; } .run > .tab { text-indent: calc(36 * var(--u)); } .run > p span { text-indent: 0; }
+.run > p > .l { display: inline; white-space: normal; height: auto; margin: 0; --t: 0; word-spacing: 0 !important; } .run > p > .h::after { content: none; }
+.run .fnote .l { display: inline; white-space: normal; height: auto; margin: 0; } .run .fnote .h::after { content: none; } .fnote { overflow-wrap: anywhere; }
+.run .side .l { white-space: normal; height: auto; text-align: left; } .run .langs { --k: 0; }
+/* a paragraph that opens at the left column, like a small heading; the large opening runs across both */
+.run > .hang { clear: left; text-indent: calc(-1 * var(--col)); } .run .fnote.low { margin-top: calc(13 * var(--u)); }
+.run > .lead { clear: left; --s: 12; --l: 14; margin: 0 0 calc(12 * var(--u)) calc(-1 * var(--col)); max-width: calc(532.91 * var(--u)); text-align: left; hyphens: manual; -webkit-hyphens: manual; font-size: calc(12 * var(--u)); line-height: calc(14 * var(--u)); }
+.run > .small { --l: 10; font-size: calc(8 * var(--u)); line-height: calc(10 * var(--u)); } .run > .gap { margin-top: calc(var(--l) * var(--u)); }
+.lines > p > .l { display: block; margin-left: calc(var(--x, 0) * var(--u)); } .run.lines > .tab { text-indent: 0; }
+.run.ragged > p { text-align: left; hyphens: manual; -webkit-hyphens: manual; overflow-wrap: anywhere; } .run.ragged > .small { padding-left: calc(12 * var(--u)); text-indent: calc(-12 * var(--u)); }
+/* who speaks, just outside the text */
+.run > p { position: relative; } .run .who, .run .who.right { left: calc(-26 * var(--u)); right: auto; text-indent: 0; }
+.run .verse .l { margin-left: calc(12 * var(--u)); }
+.run .side { text-align: left; text-align-last: auto; hyphens: manual; -webkit-hyphens: manual; }
+.run > p > .br::after { content: '\A'; white-space: pre; }
+/* pictures stand on the text's left edge and run as far as the Menu; what is said about them stays on the left while they pass */
+.figs { scroll-margin-top: var(--bar); position: relative; left: auto; width: auto; margin: 0 0 calc(60 * var(--u)) calc(28.35 * var(--u)); display: grid; grid-template-columns: calc(var(--lw) * var(--u)) auto; column-gap: calc(11.99 * var(--u)); --s: 7.5;
+  --w: calc(50cqw + min(50cqw, var(--max) / 2) - var(--ax) * var(--u) - 18px); }
+.figs .caption { align-self: start; position: sticky; top: calc(var(--bar) + 18px); max-width: calc(138 * var(--u)); }
+.caption .l { display: inline; white-space: normal; word-spacing: 0; height: auto; margin: 0; }
+.caption .h::after { content: none; }
+.caption div + div { margin-top: calc(9.375 * var(--u)); }
+.pics { width: var(--w); display: grid; gap: calc(18 * var(--u)); }
+.pic { position: relative; width: min(100%, (100svh - var(--bar) - 40px) * var(--r)); }
+.pic img { display: block; width: 100%; height: auto; }
+.lab { position: absolute; right: calc(100% + 11.99 * var(--u)); top: 0; } .lab .l { margin: 0; }
+.close .pics { gap: calc(6 * var(--u)); }
+.pair .pics { grid-template-columns: 1fr 1fr; align-items: start; gap: calc(11.99 * var(--u)); } .pair .pic, .covers .pic { width: 100%; }
+.covers .pics { grid-template-columns: repeat(3, 1fr); gap: calc(11.99 * var(--u)); align-items: start; }
+.quote { margin-bottom: calc(36 * var(--u)); }
+
 /* phone: one column, in reading order; running text becomes paragraphs, display pages keep their lines */
 @media (max-width: 700px) {
   .pg { height: auto; padding: 18px 18px 30px; display: flow-root; }
@@ -113,6 +153,18 @@ i { font-style: normal; display: inline-block; transform: skewX(-12deg); transfo
   .chain p { font-size: var(--ps); line-height: var(--pl); }
   .chain .open, .chain .cont { display: inline; }
   .note { margin-top: 22px; }
+  .f.run { display: block; width: auto; margin: 0; padding: 18px 18px 8px; }
+  .side { float: none; width: auto; margin: 0 0 22px; font-size: var(--ps); line-height: var(--pl); }
+  .side .l { display: inline; white-space: normal; height: auto; line-height: inherit; margin: 0; } .side .h::after { content: none; }
+  .verse { margin-top: 12px; }
+  .run > p { max-width: none; text-align: left; } .run > .tab { text-indent: 2em; }
+  .run > .hang { text-indent: 0; } .run > .lead { margin: 0 0 18px; max-width: none; font-size: 18px; line-height: 22px; } .run > .small { font-size: inherit; line-height: inherit; } .run > .gap { margin-top: 1em; }
+  .run .who, .run .who.right { position: static; }
+  .f.figs { display: flex; flex-direction: column-reverse; gap: 12px; width: auto; margin: 0; padding: 18px 18px 30px; }
+  .figs .caption { position: static; max-width: none; align-self: auto; } .caption div + div { margin-top: 10px; }
+  .pics { width: 100%; gap: 18px; } .pic { width: 100%; } .lab { position: static; margin-bottom: 6px; }
+  .close .pics { gap: 4px; } .pair .pics, .covers .pics { gap: 10px; }
+  .fnote { display: none; }
   .rot { writing-mode: horizontal-tb; transform: none; }
   img.f { width: 100%; }
   .cap { font-size: 12px; line-height: 15px; } .cap span { display: block; position: static; white-space: normal; }

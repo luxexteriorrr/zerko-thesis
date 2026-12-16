@@ -15,7 +15,11 @@ const join = () => joins.forEach(([f, to, next, home]) => phone.matches ? to.aft
 phone.addEventListener('change', join); join();
 
 let held = null;
-const show = a => { box.innerHTML = document.querySelector(a.hash).innerHTML; box.hidden = false; };
+const show = a => {
+  const n = document.querySelector(a.hash);
+  if (n.matches('.fnote') && n.offsetWidth) return;   // already beside the line
+  box.innerHTML = n.innerHTML; box.hidden = false;
+};
 const hide = () => { held = null; box.hidden = true; };
 document.querySelectorAll('.fn').forEach(a => {
   a.addEventListener('click', e => { e.preventDefault(); if (held === a) return hide(); show(a); held = a; });
