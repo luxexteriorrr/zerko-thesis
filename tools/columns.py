@@ -66,14 +66,18 @@ def figure(s, labs):
     s, n = re.subn(r'(<span class="l[^"]*">)((?:Fig\.? \d\.\d\w?|Plate [AB])\.?(?: [–—])? ?)', r'\1<span class="noph">\2</span>', s); assert n == (2 if labs[:1] == ['Plate A'] else 1), labs
     return s
 
-# figures drawn for the page: the paragraph each follows, by its first words, and its pictures (file, width, height, what it shows, words under it)
-def ill(*pics): return ''.join(f'<div><img src="img/{f}.svg" width="{w}" height="{h}" loading="lazy" alt="{alt}"><p>{cap}</p></div>' for f, w, h, alt, cap in pics)
+# figures drawn for the page: the paragraph each follows, by its first words, its number, the words under it, and its pictures (file, width, height, what it shows, its own words)
+def ill(no, cap, *pics, one=''):
+    pics = ''.join(f'<div{one}><img src="img/{f}.svg" width="{w}" height="{h}" loading="lazy" alt="{alt}">{"".join(f"<p>{x}</p>" for x in own)}</div>' for f, w, h, alt, *own in pics)
+    return f'<figure class="fg">{LAB % no}<div class="ill">{pics}</div>{figcap(no, cap)}</figure>'
+figcap = lambda no, cap: f'<figcaption><span class="noph">Fig {no}. </span>{cap}</figcaption>'
 NN = lambda name, file, d: (f'nn-{file}', 460, 516, f'Latin n over Cyrillic н in {name}', f'{name} <span>{d}</span>')
 LETTERS = {
-    'p48': [('>Weight refers', ill(('l-pragmatica', 474, 513, 'Cyrillic л in Pragmatica', 'Pragmatica: the diagonal 82, the stem 88.')).replace('<div>', '<div class="one">')),
-            ('>Proportion is', ill(NN('Pragmatica', 'pragmatica', '−2'), NN('Europa Prima', 'europa', '+3'), NN('GT Eesti', 'eesti', '+11'), NN('Zerko', 'zerko', '−1'))),
-            ('>Featural', ill(('cuts-eesti', 1816, 893, 'з, c, s, j and t in GT Eesti Display', 'GT Eesti Display: one cut through both scripts.')))],
-    'p54': [('>Following Walter', ill(('space', 1000, 920, 'The space between letters in Latin and Cyrillic, sharp to blurred', 'The space between letters in Latin and Cyrillic, sharp to blurred.')))]}
+    'p42': [('>Unique', ill('2.3a', 'The closer to the centre, the more the two scripts share.', ('rings', 600, 600, 'The letters of Latin and Cyrillic in one circle: identical at the centre, similar around it, unique outside; Latin on the left, Cyrillic on the right')))],
+    'p48': [('>Weight refers', ill('2.5', 'Cyrillic л in Pragmatica: the diagonal 82, the stem 88.', ('l-pragmatica', 474, 513, 'Cyrillic л in Pragmatica'), one=' class="one"')),
+            ('>Proportion is', ill('2.6', 'Latin n and Cyrillic н overlaid. The number: how much wider н is.', NN('Pragmatica', 'pragmatica', '−2'), NN('Europa Prima', 'europa', '+3'), NN('GT Eesti', 'eesti', '+11'), NN('Zerko', 'zerko', '−1'))),
+            ('>Featural', ill('2.7', 'GT Eesti Display: one cut through both scripts.', ('cuts-eesti', 1816, 893, 'з, c, s, j and t in GT Eesti Display')))],
+    'p54': [('>Following Walter', ill('2.8', 'The space between letters in Latin and Cyrillic, sharp to blurred.', ('space', 1000, 920, 'The space between letters in Latin and Cyrillic, sharp to blurred')))]}
 
 out, open_ = [OPEN], False
 for s in secs:
@@ -109,7 +113,7 @@ for s in secs:
         for f, l, name in ((de, 'de', 'German'), (uk, 'uk', 'Ukrainian')): s = s.replace(f, named(f, l, name))
         s = s.replace('</section>', ''.join(re.sub(r' id="f\d+" class="', ' class="wide ', named(f, l, name)) for f, l, name in ((en, 'en', 'English'), (bg, 'bg', 'Bulgarian'))) + '</section>')
     for start, pics in LETTERS.get((re.search(r'id="(\w+)"', s) or [0, ''])[1], ()):   # the letter figures follow the paragraph that speaks of them
-        i = s.index(start); j = s.index('</p>', i) + 4; s = s[:j] + '\n<figure class="ill">' + pics + '</figure>' + s[j:]
+        i = s.index(start); j = s.index('</p>', i) + 4; s = s[:j] + '\n' + pics + s[j:]
     if 'id="p55"' in s:   # the translated passage of 2.4 stands beside its English, repeated here without its notes
         en = re.sub(r'<span class="side fnote[^>]*>(?:\s*<span[^>]*>(?:(?!</?span).)*</span>)*\s*</span>|<a class="fn".*?</a>', '', by_id['p54'], flags=re.S)
         en = en[en.index('Anna Khorash supports'):en.index('All four sit inside')]
@@ -118,7 +122,7 @@ for s in secs:
         s = '<div class="two">\n<section class="f run w500 s9 alt" lang="en" id="p55-en" style="--l:12">\n' + en + '\n</section>\n' + s + '\n</div>'
     if 'The state verdict was exact' in s: s = s.replace('<section ', '<section id="verdict" ', 1)
     if 'What set the bootleg apart' in s: s = s.replace('<section ', '<section data-after="verdict" ', 1)   # on phones it goes on from there, not between two figures
-    if 'id="p11"' in s: s = f'<section id="method">{square()}</section>'   # the book's list of stages, drawn
+    if 'id="p11"' in s: s = f'<section id="method">{LAB % "0.1"}{square()}{figcap("0.1", "The method in nine stages. Drawing and proofing repeat.")}</section>'   # the book's list of stages, drawn
     if 'id="p59"' in s: s, n = re.subn(r'Exiting the Universality Castle', '<span class="ph">3\u2002</span>Exiting the Universality Castle', s, count=1); assert n == 1
     if 'id="p72"' in s: s = COLOPHON + '\n' + s   # before "The end!"
     if (f := re.search(r'id="([^"]*)"', s)) and f[1] in FIGS: s = figure(s, FIGS[f[1]])
