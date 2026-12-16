@@ -1,0 +1,213 @@
+"""Chapter page from InDesign data: python3 build.py <folder with ch2.json, notes.json, bbox.html> > ../index.html
+Every line keeps the place it has in the InDesign file; on a phone the lines run on as ordinary paragraphs."""
+import json, re, sys, html
+from collections import Counter
+src = sys.argv[1]
+D = json.load(open(f'{src}/ch2.json')); N = {p['page']: p for p in json.load(open(f'{src}/notes.json'))}
+W = {'Thin': 100, 'Light': 300, 'Regular': 400, 'Medium': 500, 'Bold': 700, 'Black': 900}
+COL = {'Black': '', 'R=0 G=0 B=0': 'k0', 'Blue': 'blue', 'Brown 2': 'brown', 'Pink': 'pink', 'Cream': 'cream'}
+LANG = {'Ukrainian': 'uk', 'Russian': 'ru', 'Bulgarian': 'bg', 'German': 'de'}
+IMG = {'31': 1, '44': 2, '45': 3, '49': 4, '51': 5, '52': 6, '58': 7}
+ALT = {'31': 'Soviet phototypesetting character set', '44': 'Latin K and Cyrillic К, with pencil measurements', '45': 'Outlines of the К family, with pencil notes',
+       '49': 'Д in six weights and the module И Н П Ц, with pencil notes', '51': 'Spacing strings in Latin and Cyrillic, with pencil notes',
+       '52': 'The letters a, s, c, with pencil notes', '58': 'Vertical metrics drawn over letters of both scripts'}
+KEEP = {'33', '35', '36', '37', '38', '39', '43', '46', '47', '50'}   # display pages: line breaks stay on a phone too
+PHONE = {7.5: (12, 15), 8: (16, 21), 9: (16, 21), 9.6: (16, 21), 10: (14, 17), 12: (18, 22), 20: (22, 25)}
+f1 = lambda x: f'{x:.2f}'.rstrip('0').rstrip('.')
+esc = lambda s: html.escape(s, quote=False)
+
+def lang(text, name, page):
+    cy = len(re.findall('[а-яА-ЯёЁіїєґ]', text)); la = len(re.findall('[a-zA-Z]', text))
+    if cy > la: return {'uk': 'uk', 'bg': 'bg'}.get(LANG.get(name.split(':')[0]), 'ru')
+    return 'de' if page == '57' or (page == '28') else 'en'
+
+def run_classes(r, txt):
+    c = [f'w{W[r[4]]}', f's{f1(r[2])}'.replace('.', '-')]
+    if COL.get(r[6]): c.append(COL[r[6]])
+    if r[7] not in (-1, 100, None): c.append(f't{int(r[7])}')
+    if r[5]: c.append(f'k{"n" if r[5] < 0 else ""}{abs(int(r[5]))}')
+    if r[9]: c.append('ob')
+    if 'ALL_CAPS' in str(r[10]): c.append('caps')
+    if re.search(r'\d', txt) or '\x04' in txt:
+        for k, v in (('SUPER', 'sup'), ('DENOM', 'dnom'), ('SUBSC', 'sub')):
+            if k in r[8]: c.append(v)
+    return c
+
+used = set()
+def line_html(l, base, note, hyph, page=''):
+    out = []; seg = {s[0]: s[1] for s in (l['seg'] or [])}; i0 = l['i']; first = True; pos = 0
+    c = l['c']
+    for r in l['r']:
+        t = c[r[0] - i0:r[1] - i0]
+        if not t.strip('\r\t﻿ \n'): 
+            out.append(' ' if t.strip('\r\t﻿\n') else ''); continue
+        cl = run_classes(r, t); extra = [x for x in cl if x not in base]
+        if any(re.fullmatch(r'kn?[1-9]\d*', x) for x in base) and not any(re.fullmatch(r'kn?[1-9]\d*', x) for x in cl): extra.append('k00')
+        used.update(cl)
+        t2 = re.sub('[\r\n﻿\t]', '', t)
+        h = esc(t2)
+        if '\x04' in h:
+            def ref(m): note[1] += 1; k = f'{note[0]}-{note[1]}'; return f'<a class="fn" id="r{k}" href="#n{k}">{note[1]}</a>'
+            h = re.sub('\x04', ref, h)
+            out.append(h); continue
+        if r[11] == 'Bulgarian' and page == '38': h = f'<span lang="bg">{h}</span>'
+        if 'ob' in extra:
+            h = re.sub(r'(\S+)', r'<i>\1</i>', h); extra.remove('ob')
+        if extra: h = f'<span class="{" ".join(extra)}">{h}</span>'
+        out.append(h)
+    s = ''.join(out)
+    return s.rstrip()
+
+def blocks(o):
+    """split a frame where a new column starts, and the weight ramp (p. 53) at each paragraph"""
+    if o['rot']: return [o['lines']]
+    B = []; last = None
+    for l in o['lines']:
+        if last is None or l['bl'] < last['bl'] - 1 or (o['id'] == 20206 and l['pi'] != last['pi'] and l['pi'] == l['i']): B.append([])
+        B[-1].append(l); last = l
+    return B
+
+def frame(o, page, note, kind=''):
+    x0, y0, x1, y1 = o['b'][1], o['b'][0], o['b'][3], o['b'][2]; out = []
+    bl = blocks(o)
+    for bi, B in enumerate(bl):
+        more = o['id'] in NEXT or (o.get('cols') == 2 and bi < len(bl) - 1)
+        vis = [l for l in B if l['c'].strip('\r\t﻿ \n')]
+        if not vis: continue
+        if o['rot']: x0f, w = 0, y1 - y0
+        elif len(bl) > 1 and o.get('cols') == 2: x0f = min(l['x'] for l in B); w = (x1 - x0 - 12) / 2; w = max(l['x2'] for l in B) - x0f
+        else: x0f, w = x0, x1 - x0
+        sizes = Counter()
+        for l in B:
+            for r in l['r']:
+                if r[8] == 'NORMAL' or r[2] > 12: sizes[tuple(run_classes(r, ''))] += r[1] - r[0]
+        base = [c for c in sizes.most_common(1)[0][0] if c not in ('ob',)]; used.update(base)
+        fs = max(r[2] for l in B for r in l['r'] if r[2] != 10 or 'SUPER' not in r[8])
+        box = o['fill'] not in (None, 'None', 'Paper') and page in ('46', '47')
+        top = y0 if box else None; ps = []; cur = None; y = top
+        for li, l in enumerate(B):
+            rs = [r for r in l['r'] if 'SUPER' not in r[8] or r[2] > 12] or l['r']
+            L = max(r[3] for r in rs) or fs * 1.2; s = max(r[2] for r in rs)
+            t = l['bl'] - L / 2 - .3 * s
+            if o['rot']: t = li * L
+            if top is None: top = y = t
+            txt = l['c']
+            if cur is None or l['pi'] != cur['pi']:
+                cur = {'pi': l['pi'], 'lines': [], 'tab': txt.startswith('\t') and fs < 12, 'open': l['i'] != l['pi'] and kind != 'note', 'hang': False, 'lang': ''}; ps.append(cur); cur['txt'] = ''; cur['ln'] = l['r'][0][11]
+            cur['txt'] += txt
+            if not txt.strip('\r\t﻿ \n'): continue
+            nxt = B[li + 1] if li + 1 < len(B) else None
+            endpara = txt.endswith('\r') or txt.endswith('\n')
+            body = txt.rstrip('﻿')
+            hy = not endpara and bool(re.search(r'[^\W\d_]$', body)) and 'http' not in txt and not re.search(r'https?:\S*$', body) and (nxt is not None or more)
+            st = []
+            seg = l['seg'] or []
+            j = l['j']; x = l['x']
+            if seg and seg[0][0] > 0 and txt[:seg[0][0]].strip('\t') == '': x = seg[0][1]
+            just = 'JUSTIFIED' in j and not (endpara or (nxt is None and not more))
+            if 'FULLY' in j: just = True
+            cls = ['l']
+            if just: cls.append('j')
+            if hy: cls.append('h')
+            if txt.endswith('\n'): cls.append('br')
+            dx = x - x0f
+            if o['rot']: dx = 0
+            center = 'CENTER' in j and not just and not seg; right = ('RIGHT' in j) and not just
+            if o['rot']: center = True
+            if center: cls.append('c')
+            elif right: cls.append('r')
+            elif dx > .3: st.append(f'--x:{f1(dx)}')
+            if abs(t - y) > .05 and ps[0]['lines'] or (box and li == 0): st.append(f'--y:{f1(t - y)}')
+            y = t + L
+            if abs(L - BL(base, B)) > .05: st.append(f'--l:{f1(L)}')
+            inner = line_html(l, base, [0, 0] if kind == 'note' else note, hy, page)
+            if kind == 'note' and l['i'] == l['pi'] and '\x04' in txt:
+                note[1] += 1; inner = re.sub(r'<a class="fn"[^>]*>\d+</a>', '', inner); inner = f'<a class="no" href="#r{note[0]}-{note[1]}">{note[1]}</a>' + inner.lstrip()
+                cur['id'] = note[1]
+            if fs >= 12 and not just and not o['rot']:
+                q = f"{o['id']}-{l['i']}"; TARGET[q] = l['x2'] - x
+                if q in FIT: st.append(f'--t:{f1(FIT[q])}')
+                elif MEASURE: cls.append('q" data-q="' + q)
+            style = f' style="{";".join(st)}"' if st else ''
+            cur['lines'].append((cls, style, inner, hy or bool(re.search(r'[-—/]$', body)) ))
+        ps = [p for p in ps if p['lines']]
+        H = []
+        for p in ps:
+            lg = lang(p['txt'], p['ln'], page); a = f' lang="{lg}"' if lg != 'en' else ''
+            pc = [c for c, v in (('tab', p['tab']), ('cont', p['open'])) if v]
+            if p is ps[-1] and more and not B[-1]['c'].endswith('\r'): pc.append('open')
+            if pc: a += f' class="{" ".join(pc)}"'
+            if p.get('id'): a += f' id="n{page}-{p["id"]}"'
+            s = ''
+            for k, (cls, style, inner, tight) in enumerate(p['lines']):
+                s += f'<span class="{" ".join(cls)}"{style}>{inner}</span>' + ('' if tight else ' ')
+            H.append(f'<p{a}>{s.rstrip() if "open" not in pc else s}</p>')
+        c = ['f'] + base
+        if kind: c.append(kind)
+        if o['id'] in CHAIN: c.append('chain')
+        if o['rot']: c.append('rot')
+        ph = PHONE.get(fs)
+        keep = page in KEEP and fs > 10 or fs > 22
+        if o['id'] in (3357, 3332): keep = True; c.append('spec')
+        if keep: c.append('keep')
+        v = f'--fx:{f1(x0 if o['rot'] else x0f)};--fy:{f1(y0 if box or o["rot"] else top)};--fw:{f1(x1 - x0 if o["rot"] else w)};--l:{f1(BL(base, B))}'
+        if ph and not keep: v += f';--ps:{ph[0]}px;--pl:{ph[1]}px'
+        if o['rot'] or box: v += f';--fh:{f1(y1 - y0)}'
+        if box: c.append({'Brown 2': 'bg-brown', 'grey': 'bg-grey'}[o['fill']])
+        tag = 'aside' if kind == 'note' else 'div'
+        key = (0 if kind != 'note' else 1, (y0 if o['rot'] else top), x0)
+        out.append((key, f'<{tag} class="{" ".join(c)}" style="{v}">' + '\n'.join(H) + f'</{tag}>'))
+    return out
+
+def BL(base, B):
+    return Counter(max([r[3] for r in l['r'] if 'SUPER' not in r[8] or r[2] > 12] or [9.375]) or 14.4 for l in B).most_common(1)[0][0]
+
+TARGET = {}; MEASURE = '--measure' in sys.argv
+try: FIT = {} if MEASURE else json.load(open(f'{src}/fit.json'))
+except FileNotFoundError: FIT = {}
+CHAIN = set(); NEXT = set()
+for p in D:
+    for o in p['items']:
+        if o['t'] == 'TextFrame' and o.get('prev') not in (None, 'None'): CHAIN |= {o['id'], o['prev']}; NEXT.add(o['prev'])
+        if o.get('cols') == 2: CHAIN.add(o['id'])
+
+# folios, from the exported pages (they come from master pages and section markers)
+folio = {}
+for k, pg in enumerate(re.findall(r'<page .*?</page>', open(f'{src}/bbox.html').read(), re.S)):
+    ws = [(float(a), float(b), float(c), html.unescape(t).strip()) for a, b, c, t in re.findall(r'xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="[\d.]+">(.*?)</word>', pg) if float(b) > 810]
+    ws.sort(); S = []
+    for a, b, c, t in ws:
+        if S and a - S[-1][1] < 7 and not S[-1][2].isdigit(): S[-1][1] = c; S[-1][2] += ' ' + t
+        else: S.append([a, c, t])
+    folio[str(28 + k)] = S
+
+PAGES = []
+for p in D:
+    n = p['page']; note = [n, 0]; F = []
+    for o in sorted((o for o in p['items'] if not o['m'] and o.get('lines') and o['b'][0] < 800), key=lambda o: (o['b'][0], o['b'][1])):
+        F += frame(o, n, note)
+    if n in IMG:
+        for k, o in enumerate([o for o in p['items'] if o['t'] == 'Rectangle']):
+            b = o['b']; b = [b[0], max(b[1], 0), min(b[2], 806), b[3]]
+            CROPS = globals().setdefault('CROP', []); name = f'p{n}{"ab"[k] if n == "49" else ""}'; CROPS.append((name, IMG[n], b))
+            F.append(((0, b[0], b[1]), f'<img class="f" style="--fx:{f1(b[1])};--fy:{f1(b[0])};--fw:{f1(b[3]-b[1])}" src="img/{name}.webp" width="{round((b[3]-b[1])*5)}" height="{round((b[2]-b[0])*5)}" loading="lazy" decoding="async" alt="{ALT[n]}">'))
+    if n in N:
+        for o in N[n]['items']:
+            if o['t'] == 'EndnoteTextFrame': F += frame(o, n, [n, 0], 'note')
+    ch = [x for x in F if 'chain' in x[1]]; F.sort(key=lambda x: x[0])
+    fo = ''.join(f'<span style="{"right:calc(" + f1(595.28 - b) + "*var(--u))" if a > 400 else "left:calc(" + f1(a) + "*var(--u))"}">{esc(t)}</span>' for a, b, t in folio[n])
+    PAGES.append(f'<section class="pg" id="p{n}" aria-label="Page {n}">\n' + '\n'.join(x[1] for x in F) + f'\n<div class="folio">{fo}</div>\n</section>')
+json.dump(TARGET, open(f'{src}/target.json', 'w'))
+print('''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>2 Cyrillic In The Contemporary</title>
+<link rel="preload" href="fonts/zerko-medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+''' + '\n\n'.join(PAGES) + '\n</main>\n</body>\n</html>')

@@ -1,0 +1,88 @@
+/* Zerko, the trial build set in the InDesign file */
+@font-face { font-family: Zerko; src: url(fonts/zerko-thin.woff2); font-weight: 100; ascent-override: 80%; descent-override: 20%; line-gap-override: 0%; }
+@font-face { font-family: Zerko; src: url(fonts/zerko-light.woff2); font-weight: 300; ascent-override: 80%; descent-override: 20%; line-gap-override: 0%; }
+@font-face { font-family: Zerko; src: url(fonts/zerko-regular.woff2); font-weight: 400; ascent-override: 80%; descent-override: 20%; line-gap-override: 0%; }
+@font-face { font-family: Zerko; src: url(fonts/zerko-medium.woff2); font-weight: 500; ascent-override: 80%; descent-override: 20%; line-gap-override: 0%; }
+@font-face { font-family: Zerko; src: url(fonts/zerko-bold.woff2); font-weight: 700; ascent-override: 80%; descent-override: 20%; line-gap-override: 0%; }
+@font-face { font-family: Zerko; src: url(fonts/zerko-black.woff2); font-weight: 900; ascent-override: 80%; descent-override: 20%; line-gap-override: 0%; }
+
+/* --u is one InDesign point: the A4 page (595.28 pt) fills the window, up to 1440 px */
+:root { --ink: #231f20; --max: 1440px; }
+* { box-sizing: border-box; }
+html { background: #fff; -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--ink); font-family: Zerko, sans-serif; container-type: inline-size; -webkit-font-smoothing: antialiased; }
+main { max-width: var(--max); margin: auto; --u: calc(min(100cqw, var(--max)) / 595.28); }
+p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: #47657a; }
+:target { scroll-margin-top: 40vh; color: #47657a; }
+
+.pg { position: relative; height: calc(841.89 * var(--u)); }
+.f { position: absolute; left: calc(var(--fx) * var(--u)); top: calc(var(--fy) * var(--u)); width: calc(var(--fw) * var(--u));
+  font-size: calc(var(--s) * var(--u)); line-height: calc(var(--l) * var(--u)); letter-spacing: calc(var(--k, 0) * 1em / 1000); }
+img.f { height: auto; }
+.folio { font: 400 calc(7.5 * var(--u))/calc(9.375 * var(--u)) Zerko, sans-serif; letter-spacing: 0.01em; }
+.folio span { position: absolute; top: calc(820.4 * var(--u)); white-space: nowrap; }
+
+/* lines, as they break in the book; j = justified, h = hyphenated, c = centred, r = ranged right */
+.l { display: block; white-space: nowrap; height: calc(var(--l) * var(--u)); line-height: calc(var(--l) * var(--u));
+  margin-left: calc(var(--x, 0) * var(--u)); margin-top: calc(var(--y, 0) * var(--u)); }
+/* --t: the extra tracking that fits a display line to its width in InDesign */
+.l { letter-spacing: calc((var(--k, 0) + var(--t, 0)) * 1em / 1000); }
+.j { text-align: justify; text-align-last: justify; word-spacing: -0.05em; }
+.h::after { content: '-'; }
+.c { text-align: center; }
+.r { text-align: right; }
+
+/* the text styles: size, weight, tracking */
+.s7-5 { --s: 7.5; } .s8 { --s: 8; } .s9 { --s: 9; } .s9-6 { --s: 9.6; } .s10 { --s: 10; } .s12 { --s: 12; } .s13 { --s: 13; }
+.s20 { --s: 20; } .s22 { --s: 22; } .s30 { --s: 30; } .s34 { --s: 34; } .s64 { --s: 64; } .s68 { --s: 68; } .s120 { --s: 120; }
+.w100 { font-weight: 100; } .w300 { font-weight: 300; } .w400 { font-weight: 400; } .w500 { font-weight: 500; } .w700 { font-weight: 700; } .w900 { font-weight: 900; }
+.k00 { --k: 0; } .k5 { --k: 5; } .k10 { --k: 10; } .k20 { --k: 20; } .k25 { --k: 25; } .k50 { --k: 50; } .kn10 { --k: -10; } .kn20 { --k: -20; } .kn40 { --k: -40; }
+span[class*=k]:not(.l) { letter-spacing: calc((var(--k, 0) + var(--t, 0)) * 1em / 1000); }
+span[class*='s1'], span[class*='s7'] { font-size: calc(var(--s) * var(--u)); }
+.caps { text-transform: uppercase; }
+.k0 { color: #000; } .blue { color: #47657a; } .brown { color: #503c29; } .pink { color: #d3a6a1; } .cream { color: #eee6d4; }
+.t50 { color: #918f8f; } .t65 { color: #706d6e; }
+.bg-brown { background: #503c29; height: calc(var(--fh) * var(--u)); } .bg-grey { background: #9e9e9e; height: calc(var(--fh) * var(--u)); }
+.sup, .fn { font-feature-settings: 'sups'; } .dnom { font-feature-settings: 'dnom'; } .sub { font-feature-settings: 'subs'; }
+.fn { font-size: 1.11em; line-height: 0; }
+.no { margin-right: 1em; }
+/* the book slants the upright 12 degrees */
+i { font-style: normal; display: inline-block; transform: skewX(-12deg); transform-origin: 0 80%; }
+.rot { width: calc(var(--fw) * var(--u)); height: calc(var(--fh) * var(--u)); }
+.rot { writing-mode: vertical-rl; transform: rotate(180deg); }
+.rot p { margin-left: auto; }
+.rot .l { height: auto; width: calc(var(--l) * var(--u)); margin: 0; }
+
+/* phone: one column, in reading order; running text becomes paragraphs, display pages keep their lines */
+@media (max-width: 700px) {
+  .pg { height: auto; padding: 18px 18px 30px; display: flow-root; }
+  .f { position: static; width: auto; margin-bottom: 22px; }
+  .f:not(.keep) { font-size: var(--ps); line-height: var(--pl); height: auto; hyphens: auto; -webkit-hyphens: auto; }
+  .f:not(.keep) .l { display: inline; white-space: normal; height: auto; line-height: inherit; word-spacing: 0; margin: 0; --t: 0; }
+  .f:not(.keep) .h::after { content: none; }
+  .f:not(.keep) .br::after, .chain .cont:not(.open)::after { content: '\A'; white-space: pre; }
+  .f.keep { display: flow-root; margin-left: calc(var(--fx) * var(--u) - 18px); margin-right: -18px; width: calc(var(--fw) * var(--u)); }
+  .tab { text-indent: 2em; }
+  i, .fn, .no { text-indent: 0; }
+  .chain { display: contents; }
+  .chain p { font-size: var(--ps); line-height: var(--pl); }
+  .chain .open, .chain .cont { display: inline; }
+  .note { margin-top: 22px; }
+  .rot { writing-mode: horizontal-tb; transform: none; }
+  img.f { width: 100%; }
+  .folio { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 18px; margin-top: 22px; font-size: 12px; line-height: 15px; }
+  .folio span { position: static; white-space: normal; }
+
+  /* p. 32: the figures beside their labels; p. 33: larger alphabets; p. 34: the staircase; p. 50: labels stay between the words */
+  .f.spec { --u: 1.4px; margin: 0 0 30px; width: auto; }
+  .f.spec:has(.r) { float: left; width: 42px; margin-right: 10px; }
+  .f.spec:has(.r) + .spec { margin-left: 52px; }
+  #p33 .keep { --u: calc(100cqw / 370); margin-left: -18px; width: auto; }
+  #p34 .f { margin: 0 0 4px calc((var(--fx) - 28) * var(--u)); }
+  #p50 { padding: 0; height: calc(841.89 * var(--u)); }
+  #p50 .f { position: absolute; margin: 0; width: calc(var(--fw) * var(--u)); text-align: center; }
+  #p50 .f:not(.keep) { font-size: 10px; line-height: 12px; }
+  #p50 .folio { position: absolute; inset: auto 18px 6px; margin: 0; }
+}
