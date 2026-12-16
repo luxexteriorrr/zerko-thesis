@@ -1,4 +1,4 @@
-"""The thesis from InDesign data: python3 build.py <folder with pages.json, images.json, bbox.html> > ../index.html
+"""The thesis from InDesign data: python3 build.py <folder with pages.json, images.json, bbox.html> > data/book.html, then python3 columns.py
 flow.py sets the text as one column for the web; with --book every line keeps the place it has in the InDesign file."""
 import json, re, sys, html
 from collections import Counter
