@@ -55,15 +55,14 @@ OWN = '<div class="side own w700 s9-6 ph"><p><span class="l">%s</span></p></div>
 COLOPHON = '<section class="f run w500 s9 ph" id="colophon">\n' + OWN % 'Colophon' + '\n'.join(made[4:]) + '\n</section>'
 # phones: each figure's number stands in brackets above it, so its caption does without
 LAB = '<div class="lab w500 s7-5 t65 ph"><p><span class="l">[ %s ]</span></p></div>'
-FIGS = {'p14': ['Plate A', 'Plate B'], 'fig1-1': [], 'fig1-2': [], 'fig1-3': ['1.3a', '1.3b'], 'fig1-4': '1.4', 'fig1-5': '1.5', 'fig1-6': '1.6', 'fig1-7': '1.7', 'p31': ['2.0a']}
+FIGS = {'fig1-1': [], 'fig1-2': [], 'fig1-3': ['1.3a', '1.3b'], 'fig1-4': '1.4', 'fig1-5': '1.5', 'fig1-6': '1.6', 'fig1-7': '1.7', 'p31': ['2.0a']}
 def figure(s, labs):
     if labs == '1.7': x = '<p class="gap"><span class="l c" style="--y:9.38">Full run in'; assert s.count(x) == 1; s = s.replace(x, x.replace('gap', 'gap noph'))
     if labs == ['2.0a']: s = s.replace('class="lab ', 'class="noph lab ', 1)   # the book's own label there is [ 1 ]
     if isinstance(labs, str): s = s.replace('\n</section>', '\n' + LAB % labs + '\n</section>')
     else:
         it = iter(labs); s = re.sub(r'(<img)', lambda m: LAB % next(it) + m[1], s) if labs else s
-    s = s.replace('<div class="wide w500', '<div class="noph wide w500')   # plate B's caption repeats A's
-    s, n = re.subn(r'(<span class="l[^"]*">)((?:Fig\.? \d\.\d\w?|Plate [AB])\.?(?: [–—])? ?)', r'\1<span class="noph">\2</span>', s); assert n == (2 if labs[:1] == ['Plate A'] else 1), labs
+    s, n = re.subn(r'(<span class="l[^"]*">)(Fig\.? \d\.\d\w?\.?(?: [–—])? ?)', r'\1<span class="noph">\2</span>', s); assert n == 1, labs
     return s
 
 # figures drawn for the page: the paragraph each follows, by its first words, its number, the words under it, and its pictures (file, width, height, what it shows, its own words)
@@ -73,7 +72,7 @@ def ill(no, cap, *pics, one=''):
 figcap = lambda no, cap: f'<figcaption><span class="noph">Fig {no}. </span>{cap}</figcaption>'
 NN = lambda name, file, d: (f'nn-{file}', 460, 516, f'Latin n over Cyrillic н in {name}', f'{name} <span>{d}</span>')
 LETTERS = {
-    'p42': [('>Unique', ill('2.3a', 'The closer to the centre, the more the two scripts share.', ('rings', 600, 600, 'The letters of Latin and Cyrillic in one circle: identical at the centre, similar around it, unique outside; Latin on the left, Cyrillic on the right')))],
+    'p42': [('>Unique', ill('2.3a', 'The closer to the centre, the more the two scripts share.', ('rings', 600, 680, 'The letters of Latin and Cyrillic in one circle: identical at the centre, similar around it, unique outside; Latin on the left, Cyrillic on the right')))],
     'p48': [('>Weight refers', ill('2.5', 'Cyrillic л in Pragmatica: the diagonal 82, the stem 88.', ('l-pragmatica', 474, 513, 'Cyrillic л in Pragmatica'), one=' class="one"')),
             ('>Proportion is', ill('2.6', 'Latin n and Cyrillic н overlaid. The number: how much wider н is.', NN('Pragmatica', 'pragmatica', '−2'), NN('Europa Prima', 'europa', '+3'), NN('GT Eesti', 'eesti', '+11'), NN('Zerko', 'zerko', '−1'))),
             ('>Featural', ill('2.7', 'GT Eesti Display: one cut through both scripts.', ('cuts-eesti', 1816, 893, 'з, c, s, j and t in GT Eesti Display')))],
@@ -81,6 +80,7 @@ LETTERS = {
 
 out, open_ = [OPEN], False
 for s in secs:
+    if re.search(r'id="p1[45]"', s): continue   # the book's plates A and B, the broad-nib drawings, are left out here
     titles = list(TITLE.finditer(s)) if 'run' in s.split('>')[0] else []
     if (titles or any(i in s for i in ALONE)) and open_: out.append('</div>'); open_ = False
     if titles:
@@ -100,10 +100,6 @@ for s in secs:
         names = [m[2] for m in line.finditer(s)]; assert len(names) == s.count('<img') == 17
         s = line.sub(r'<p class="cut">\1', s)
         s = re.sub(r'(<img[^>]*>)', lambda m: m[1] + '<span class="under"><span>Technical Aesthetics </span>' + names.pop(0).removeprefix('Technical Aesthetics ') + '</span>', s)
-    if 'id="p14"' in s:   # plates A and B make one pair in the columns: B's caption and picture also go into A's section
-        b = by_id['p15']
-        s = s.replace('</div></div>\n<div class="pics">', '</div>' + re.search(r'<div class="caption">(.*?)</div>\n<div class="pics">', b, re.S)[1].replace('class="', 'class="wide ', 1) + '</div>\n<div class="pics">', 1)
-        s = s.replace('</div>\n</section>', re.search(r'<div class="pic".*?</div>\n', b, re.S)[0].replace('class="', 'class="wide ', 1) + '</div>\n</section>', 1)
     if 'id="p28"' in s:   # the paragraph's four languages in one block, English first, under the chapter's own title; phones keep the book's two pages
         if open_: out.append('</div>')
         out.append('<div class="ch"><div class="ct"><div class="cb run"><div class="side w700 s9-6" style="--l:12"><p><span class="l">2 Cyrillic In The Contemporary</span></p></div></div></div>'); open_ = True
