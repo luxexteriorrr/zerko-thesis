@@ -8,6 +8,12 @@ const where = () => {
 addEventListener('scroll', where, { passive: true }); addEventListener('resize', where); where();
 menu.addEventListener('click', e => { if (e.target.closest('a')) menu.hidePopover(); });
 
+// On a phone, text that runs on to another page of the book joins up with where it left off.
+const phone = matchMedia('(max-width: 700px)');
+const joins = [...document.querySelectorAll('[data-after]')].map(f => [f, document.getElementById(f.dataset.after), f.nextSibling, f.parentNode]);
+const join = () => joins.forEach(([f, to, next, home]) => phone.matches ? to.after(f) : home.insertBefore(f, next));
+phone.addEventListener('change', join); join();
+
 let held = null;
 const show = a => { box.innerHTML = document.querySelector(a.hash).innerHTML; box.hidden = false; };
 const hide = () => { held = null; box.hidden = true; };

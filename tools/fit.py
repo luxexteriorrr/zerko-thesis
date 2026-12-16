@@ -8,7 +8,7 @@ def ink(im, x0, x1, y0, y1):
     c = im.crop([round(v * K) for v in (x0, y0, x1, y1)]); bg = Image.new('RGB', c.size, c.getpixel((2, 2)))
     b = ImageChops.difference(c, bg).convert('L').point(lambda v: 255 if v > 60 else 0).getbbox()
     return b and (b[0] / K, b[2] / K)
-for p in json.load(open(f'{d}/ch2.json')):
+for p in json.load(open(f'{d}/pages.json')):
     n = p['page']; L = [(o_, l) for o_ in p['items'] for l in o_.get('lines') or [] if f"{o_['id']}-{l['i']}" in T]
     if not L or not os.path.exists(f'{o}/w{n}.png'): continue
     subprocess.run(['pdftoppm', '-r', '288', '-png', '-singlefile', '-f', str(int(n) - 27), '-l', str(int(n) - 27), ref, f'{o}/r{n}'], check=True)
