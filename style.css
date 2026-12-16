@@ -6,8 +6,8 @@
 @font-face { font-family: Zerko; src: url(fonts/zerko-bold.woff2); font-weight: 700; ascent-override: 80%; descent-override: 20%; line-gap-override: 0%; }
 @font-face { font-family: Zerko; src: url(fonts/zerko-black.woff2); font-weight: 900; ascent-override: 80%; descent-override: 20%; line-gap-override: 0%; }
 
-/* --u is one InDesign point: the A4 page (595.28 pt) fills the window, up to 1440 px */
-:root { --ink: #231f20; --max: 1440px; }
+/* --u is one InDesign point: the A4 page (595.28 pt) fills the window, up to 1300 px */
+:root { --ink: #231f20; --max: 1300px; }
 * { box-sizing: border-box; }
 html { background: #fff; -webkit-text-size-adjust: 100%; }
 body { margin: 0; color: var(--ink); font-family: Zerko, sans-serif; container-type: inline-size; -webkit-font-smoothing: antialiased; }
@@ -45,7 +45,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* the note you are on, where notes sit in the book: foot of the left column */
 #note { position: fixed; z-index: 2; left: max(0px, calc((100vw - var(--max)) / 2)); bottom: 0; width: calc(min(100vw, var(--max)) * .4852);
-  padding: 12px 10px 18px calc(min(100vw, var(--max)) * .04762); background: #fff; border-top: 1px solid var(--ink); font: 400 clamp(12px, 1.26vw, 18px)/1.12 Zerko, sans-serif; letter-spacing: .01em; }
+  padding: 12px 10px 18px calc(min(100vw, var(--max)) * .04762); background: #fff; border-top: 1px solid var(--ink); font: 400 clamp(12px, 1.26vw, 16.4px)/1.12 Zerko, sans-serif; letter-spacing: .01em; }
 #note .l { display: inline; white-space: normal; height: auto; line-height: inherit; margin: 0; }
 #note .h::after { content: none; }
 
