@@ -2,9 +2,9 @@
 import math
 # words, x, anchor, height of the first line: t hangs from the top, b stands on the foot; left and right share their lines
 STAGES = [
-    (['Rationale'], 312, 'start', 't'), (['Typeface', 'as instrument'], 588, 'end', 185), (['Study', 'of the form'], 588, 'end', 333),
-    (['Understanding', 'parity'], 588, 'end', 'b'), (['Designing', 'the process'], 300, 'middle', 'b'), (['Making'], 12, 'start', 'b'),
-    (['Testing,', 'applications'], 12, 'start', 333), (['Reflection'], 12, 'start', 185), (['Beyond the', 'script pairing'], 288, 'end', 't')]
+    (['I.', 'Rationale'], 312, 'start', 't'), (['II.', 'Typeface', 'as instrument'], 588, 'end', 165), (['III.', 'Study', 'of the form'], 588, 'end', 328),
+    (['IV.', 'Understanding', 'parity'], 588, 'end', 'b'), (['V.', 'Designing', 'the process'], 300, 'middle', 'b'), (['VI.', 'Making'], 12, 'start', 'b'),
+    (['VII.', 'Testing,', 'applications'], 12, 'start', 328), (['VIII.', 'Reflection'], 12, 'start', 165), (['IX.', 'Beyond the', 'script pairing'], 288, 'end', 't')]
 
 def square():
     rays, words = '', ''
