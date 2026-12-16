@@ -233,6 +233,13 @@ for p in D:
     a = min(e[0] for e in EXT[n]); b = max(e[1] for e in EXT[n])
     PAGES.append(f'<section class="pg" id="p{n}" style="--top:{f1(a)};--h:{f1(b - a + GAP)}">\n' + '\n'.join(x[1] for x in F) + cap + '\n</section>')
 assert SAID == set(WHO), set(WHO) - SAID
+
+# on a phone, a frame that stands beside its place in the text moves to it: frame, a word it belongs to, what follows that word's block
+BODY = '\n\n'.join(PAGES)
+for f, word, tag in (('f19117', 'На троне вечный', '<p'), ('f2079', 'three decades later', '<p'), ('f2202', 'img/p21a.webp', '<img'), ('f2226', 'img/p21b.webp', '<img')):
+    assert BODY.count(word) == 1 and BODY.count(f'id="{f}"') == 1, (f, word)
+    i = BODY.rindex(tag, 0, BODY.index(word)); BODY = BODY[:i] + f'{tag} id="by-{f}"' + BODY[i + len(tag):]
+    BODY = BODY.replace(f'id="{f}"', f'id="{f}" data-after="by-{f}"')
 json.dump(TARGET, open(f'{src}/target.json', 'w'))
 print('''<!DOCTYPE html>
 <html lang="en">
@@ -247,4 +254,4 @@ print('''<!DOCTYPE html>
 <body>
 ''' + NAV + '''
 <main>
-''' + '\n\n'.join(PAGES) + '\n</main>\n<aside id="note" aria-live="polite" hidden></aside>\n<script src="essay.js"></script>\n</body>\n</html>')
+''' + BODY + '\n</main>\n<aside id="note" aria-live="polite" hidden></aside>\n<script src="essay.js"></script>\n</body>\n</html>')
