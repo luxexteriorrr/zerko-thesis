@@ -1,5 +1,5 @@
 """index.html, the live page, from data/book.html (what build.py makes): python3 tools/columns.py. Three columns on a desktop: each chapter gets one title that stays on screen, and the contents page becomes the menu."""
-import re, pathlib
+import hashlib, re, pathlib
 R = pathlib.Path(__file__).resolve().parent.parent
 h = (R / 'tools/data/book.html').read_text()
 h = h.replace('<link rel="stylesheet" href="style.css">', '<link rel="stylesheet" href="style.css">\n<link rel="stylesheet" href="columns.css">', 1)
@@ -133,4 +133,8 @@ x = 'знал это сам..…»'; assert body.count(x) == 1; body = body.repl
 # phones: one space after every title's number, and none of the book's hair spaces before a note's number
 body = re.sub(r'(<span class="l"[^>]*>\d(?:\.\d)?)([ \xa0])(?=The Tool|Imperial|Soviet G|Cyrillic In|Beyond M|Letters up|Sameness|Reading)', '\\1<span class="noph">\\2</span><span class="ph">\u2002</span>', body)
 body = body.replace('\u200a', '<span class="noph">\u200a</span>')
-(R / 'index.html').write_text(head + '\n' + body + '\n' + h[z:])
+page = head + '\n' + body + '\n' + h[z:]
+# a file's address changes with its content, so a phone never sets the new page with the styles it saved: run this after every change to them
+for f in ('style.css', 'columns.css', 'essay.js'):
+    assert page.count(f'"{f}"') == 1; page = page.replace(f'"{f}"', f'"{f}?{hashlib.md5((R / f).read_bytes()).hexdigest()[:8]}"')
+(R / 'index.html').write_text(page)
