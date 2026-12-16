@@ -102,12 +102,15 @@
 /* .ph is for phones only, .noph for everything else */
 .ph { display: none; }
 /* every width: what is left out, and one language at a time, in the same place and the same setting */
-#p9, #p11, #p15, #p29, #p32, #p58, .cut, .ch:has(> #p7), #fig1-2 .lab { display: none; }   /* the research question stands in the Introduction */
+#p9, #p15, #p29, #p32, #p58, .cut, .ch:has(> #p7), #fig1-2 .lab { display: none; }   /* the research question stands in the Introduction */
 :is(#p33, #p34, #p35, #p36, #p37, #p38, #p39, #p40, #p41) { display: none; }   /* Zerko's specimen pages in 2.1: out for now, with #p32 above; take a page off this list to bring it back */
 .ch:not([data-on]) .cb > [data-l] ~ [data-l], .ch:not([data-on]) > .alt, .f.out.out, .out, #p13, #p63 { display: none; }
 .langs button[aria-pressed=true] { color: var(--ink); } .langs button { margin-right: 1em; } .langs button:hover { color: var(--ink); }
 #menu > .m { z-index: 1; }   /* above the contents, which reach under it */
 .toc .dim { opacity: .6; } .toc .dim:hover { opacity: 1; }
+/* the nine stages after On Methodology: as wide as the text, its words at the text's size (the drawing is 600 units wide) */
+#method { width: var(--tw); margin: 0 0 var(--gap) var(--col); } #method svg { display: block; width: 100%; overflow: visible; fill: currentColor; font: 500 18.5px Zerko, sans-serif; }
+#method path { fill: none; stroke: currentColor; vector-effect: non-scaling-stroke; }
 
 /* below the three columns: the text as on the desktop; Russian and German of 2.1 are behind its language buttons, so not repeated after 2.4 */
 @media (max-width: 999px) {
@@ -127,6 +130,7 @@
 @media (min-width: 701px) and (max-width: 999px) {
   .ch { position: relative; } .ch:has(> [data-l]) > .ct { position: absolute; top: 0; left: calc(28.35 * var(--u)); width: calc(var(--lw) * var(--u)); } .cb.run { display: block; width: auto; margin: 0; padding: 0; } .cb > .side { float: none; margin-left: 0; }
   #menu .toc p { position: absolute; top: 18px; left: max(18px, 50% - 14.73cqw); }
+  #method { width: auto; margin: 0 18px calc(60 * var(--u)) calc(var(--ax) * var(--u)); }
   /* one paragraph in four languages, two by two from the text's edge */
   #p28 { height: auto; left: 0; display: grid; grid-template-columns: 1fr 1fr; gap: calc(28 * var(--u)) calc(11.99 * var(--u)); margin-left: calc(var(--ax) * var(--u)); margin-right: 18px; } #p28 > .f:not([lang]) { display: none; } #p28 .wide { order: -1; }
   #p28 .f.f { position: static; width: auto; margin: 0; font-size: 18px; line-height: 22px; } #p28 .f.f .l { display: inline; white-space: normal; height: auto; margin: 0; word-spacing: 0; line-height: inherit; } #p28 .f.f .h::after { content: none; } #p28 .f.f .lang { display: block; margin-bottom: 4px; font-size: 12px; line-height: 15px; font-weight: 500; }
@@ -141,6 +145,7 @@
   /* the text takes the whole width: about 51 characters a line at 402px, the iPhone 17 Pro. --in is the step that only the interview's speakers and the weight names hang in */
   main { --in: 0px; } #p65 { --in: 36px; } #p53 { --in: max(56px, 15cqw); } .f.run:not(.cb), .run.alt { padding-left: calc(18px + var(--in)); --ps: 15px !important; --pl: 18px !important; } .run > p { font-size: 15px; line-height: 18px; }
   :root { --body: 500; } .run > p { text-wrap: wrap; font-weight: var(--body); } .run > .lead { font-size: 15px; line-height: 18px; }   /* one size and weight for all running text; no hyphens; with text-wrap: pretty Safari leaves the lines short */
+  #method { width: auto; margin: 0 18px var(--gap); } #method svg { font-size: 24.6px; }
   .ph, #fig1-2 .lab { display: block; } .noph { display: none !important; }
   .ch > :is(#p16, #p30).run { padding-top: 0; scroll-margin-top: calc(var(--bar) + 18px); } .ch > :is(#p16, #p30).run > .own.own { display: none; } .ch > #p12.run { margin-bottom: 18px; } .ch:has(> #p12) { display: flex; flex-direction: column; } #p14 { order: -1; } .run > .own .tab, .ct .tab { text-indent: 0; } .run > .own .l { margin: 0; }   /* 1 and 1.1 stand together above the prologue, 2 and 2.1 above the preface, a line before these texts; plates A and B come before chapter 1 */
   /* English only: no language buttons, no second languages, the verse of 1.1 without its translation */
