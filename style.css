@@ -15,14 +15,39 @@ main { max-width: var(--max); margin: auto; --u: calc(min(100cqw, var(--max)) / 
 p { margin: 0; }
 a { color: inherit; text-decoration: none; }
 a:hover { color: #47657a; }
-:target { scroll-margin-top: 40vh; color: #47657a; }
+p:target { scroll-margin-top: 40vh; }
 
-.pg { position: relative; height: calc(841.89 * var(--u)); }
-.f { position: absolute; left: calc(var(--fx) * var(--u)); top: calc(var(--fy) * var(--u)); width: calc(var(--fw) * var(--u));
+/* a page of the book, closed up to its content: --top is where that starts on the page, --h its height with the gap below */
+.pg { position: relative; height: calc(var(--h) * var(--u)); scroll-margin-top: var(--bar); }
+.f { position: absolute; left: calc(var(--fx) * var(--u)); top: calc((var(--fy) - var(--top)) * var(--u)); width: calc(var(--fw) * var(--u));
   font-size: calc(var(--s) * var(--u)); line-height: calc(var(--l) * var(--u)); letter-spacing: calc(var(--k, 0) * 1em / 1000); }
 img.f { height: auto; }
-.folio { font: 400 calc(7.5 * var(--u))/calc(9.375 * var(--u)) Zerko, sans-serif; letter-spacing: 0.01em; }
-.folio span { position: absolute; top: calc(820.4 * var(--u)); white-space: nowrap; }
+.cap, .langs { font: 500 calc(7.5 * var(--u))/calc(9.375 * var(--u)) Zerko, sans-serif; }
+.cap span { position: absolute; top: calc((820.4 - var(--top)) * var(--u)); white-space: nowrap; }
+.langs { color: #706d6e; }
+.langs a { margin-right: 1em; }
+
+/* the bar runs the full window; the section name stays on the book's right column */
+:root { --bar: 64px; }
+.bar, #menu { font: 700 clamp(16px, 1.6vw, 23px)/1.25 Zerko, sans-serif; }
+.bar { position: sticky; top: 0; z-index: 2; background: #fff; height: var(--bar); margin: 0 0 20px; }
+.bar .t, .bar .s, .bar .m, #menu .t, #menu .m { position: absolute; top: 18px; }
+.bar .t, #menu .t { left: 18px; }
+.bar .s { left: calc(50% + min(100cqw, var(--max)) * .0053); }
+.bar .m, #menu .m { right: 18px; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid #47657a; outline-offset: 3px; }
+#menu { --w: min(100vw, var(--max)); --in: calc((100vw - var(--w)) / 2); position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; overflow: auto; background: #503c29; color: #d3a6a1; }
+#menu ul { list-style: none; margin: 0; padding: 18px 0 40px calc(var(--in) + var(--w) * .5053); }
+#menu li.gap { height: .7em; } #menu .i1 { padding-left: 2em; } #menu .i2 { padding-left: 4em; font-weight: 500; }
+#menu span { opacity: .5; } #menu a:hover { color: #eee6d4; }
+
+/* the note you are on, where notes sit in the book: foot of the left column */
+#note { position: fixed; z-index: 2; left: max(0px, calc((100vw - var(--max)) / 2)); bottom: 0; width: calc(min(100vw, var(--max)) * .4852);
+  padding: 12px 10px 18px calc(min(100vw, var(--max)) * .04762); background: #fff; border-top: 1px solid var(--ink); font: 400 clamp(12px, 1.26vw, 18px)/1.12 Zerko, sans-serif; letter-spacing: .01em; }
+#note .l { display: inline; white-space: normal; height: auto; line-height: inherit; margin: 0; }
+#note .h::after { content: none; }
 
 /* lines, as they break in the book; j = justified, h = hyphenated, c = centred, r = ranged right */
 .l { display: block; white-space: nowrap; height: calc(var(--l) * var(--u)); line-height: calc(var(--l) * var(--u));
@@ -65,6 +90,7 @@ i { font-style: normal; display: inline-block; transform: skewX(-12deg); transfo
   .f:not(.keep) .br::after, .chain .cont:not(.open)::after { content: '\A'; white-space: pre; }
   .f.keep { display: flow-root; margin-left: calc(var(--fx) * var(--u) - 18px); margin-right: -18px; width: calc(var(--fw) * var(--u)); }
   .tab { text-indent: 2em; }
+  #p42 .br + .l { padding-left: 2em; }
   i, .fn, .no { text-indent: 0; }
   .chain { display: contents; }
   .chain p { font-size: var(--ps); line-height: var(--pl); }
@@ -72,8 +98,12 @@ i { font-style: normal; display: inline-block; transform: skewX(-12deg); transfo
   .note { margin-top: 22px; }
   .rot { writing-mode: horizontal-tb; transform: none; }
   img.f { width: 100%; }
-  .folio { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 18px; margin-top: 22px; font-size: 12px; line-height: 15px; }
-  .folio span { position: static; white-space: normal; }
+  .cap { font-size: 12px; line-height: 15px; } .cap span { display: block; position: static; white-space: normal; }
+  .langs { font-size: 16px; line-height: 21px; }
+  :root { --bar: 48px; }
+  .bar { margin-bottom: 0; } .bar .t, #menu .t { display: none; } .bar .s { left: 18px; } .bar .m, #menu .m { right: 18px; } .bar .s, .bar .m, #menu .m { top: 14px; }
+  #menu ul { padding: 14px 18px 40px; line-height: 1.75; margin-top: -4px; } #menu .i1 { padding-left: 1em; } #menu .i2 { padding-left: 2em; }
+  #note { width: 100%; padding: 12px 18px 24px; font-size: 14px; line-height: 17px; }
 
   /* p. 32: the figures beside their labels; p. 33: larger alphabets; p. 34: the staircase; p. 50: labels stay between the words */
   .f.spec { --u: 1.4px; margin: 0 0 30px; width: auto; }
@@ -81,8 +111,7 @@ i { font-style: normal; display: inline-block; transform: skewX(-12deg); transfo
   .f.spec:has(.r) + .spec { margin-left: 52px; }
   #p33 .keep { --u: calc(100cqw / 370); margin-left: -18px; width: auto; }
   #p34 .f { margin: 0 0 4px calc((var(--fx) - 28) * var(--u)); }
-  #p50 { padding: 0; height: calc(841.89 * var(--u)); }
+  #p50 { padding: 0; height: calc(var(--h) * var(--u)); }
   #p50 .f { position: absolute; margin: 0; width: calc(var(--fw) * var(--u)); text-align: center; }
   #p50 .f:not(.keep) { font-size: 10px; line-height: 12px; }
-  #p50 .folio { position: absolute; inset: auto 18px 6px; margin: 0; }
 }

@@ -2,6 +2,7 @@
 Every line keeps the place it has in the InDesign file; on a phone the lines run on as ordinary paragraphs."""
 import json, re, sys, html
 from collections import Counter
+from nav import NAV, TRANSLATIONS
 src = sys.argv[1]
 D = json.load(open(f'{src}/ch2.json')); N = {p['page']: p for p in json.load(open(f'{src}/notes.json'))}
 W = {'Thin': 100, 'Light': 300, 'Regular': 400, 'Medium': 500, 'Bold': 700, 'Black': 900}
@@ -109,7 +110,7 @@ def frame(o, page, note, kind=''):
             cls = ['l']
             if just: cls.append('j')
             if hy: cls.append('h')
-            if txt.endswith('\n'): cls.append('br')
+            if txt.endswith(('\n', '\t\t')): cls.append('br')
             dx = x - x0f
             if o['rot']: dx = 0
             center = 'CENTER' in j and not just and not seg; right = ('RIGHT' in j) and not just
@@ -156,13 +157,14 @@ def frame(o, page, note, kind=''):
         if box: c.append({'Brown 2': 'bg-brown', 'grey': 'bg-grey'}[o['fill']])
         tag = 'aside' if kind == 'note' else 'div'
         key = (0 if kind != 'note' else 1, (y0 if o['rot'] else top), x0)
+        EXT.setdefault(page, []).append((y0 if o['rot'] else top, y1 if o['rot'] or box else y))
         out.append((key, f'<{tag} class="{" ".join(c)}" style="{v}">' + '\n'.join(H) + f'</{tag}>'))
     return out
 
 def BL(base, B):
     return Counter(max([r[3] for r in l['r'] if 'SUPER' not in r[8] or r[2] > 12] or [9.375]) or 14.4 for l in B).most_common(1)[0][0]
 
-TARGET = {}; MEASURE = '--measure' in sys.argv
+TARGET = {}; EXT = {}; GAP = 60; MEASURE = '--measure' in sys.argv
 try: FIT = {} if MEASURE else json.load(open(f'{src}/fit.json'))
 except FileNotFoundError: FIT = {}
 CHAIN = set(); NEXT = set()
@@ -189,14 +191,21 @@ for p in D:
     if n in IMG:
         for k, o in enumerate([o for o in p['items'] if o['t'] == 'Rectangle']):
             b = o['b']; b = [b[0], max(b[1], 0), min(b[2], 806), b[3]]
-            CROPS = globals().setdefault('CROP', []); name = f'p{n}{"ab"[k] if n == "49" else ""}'; CROPS.append((name, IMG[n], b))
+            CROPS = globals().setdefault('CROP', []); name = f'p{n}{"ab"[k] if n == "49" else ""}'; CROPS.append((name, IMG[n], b)); EXT.setdefault(n, []).append((b[0], b[2]))
             F.append(((0, b[0], b[1]), f'<img class="f" style="--fx:{f1(b[1])};--fy:{f1(b[0])};--fw:{f1(b[3]-b[1])}" src="img/{name}.webp" width="{round((b[3]-b[1])*5)}" height="{round((b[2]-b[0])*5)}" loading="lazy" decoding="async" alt="{ALT[n]}">'))
     if n in N:
         for o in N[n]['items']:
             if o['t'] == 'EndnoteTextFrame': F += frame(o, n, [n, 0], 'note')
     ch = [x for x in F if 'chain' in x[1]]; F.sort(key=lambda x: x[0])
-    fo = ''.join(f'<span style="{"right:calc(" + f1(595.28 - b) + "*var(--u))" if a > 400 else "left:calc(" + f1(a) + "*var(--u))"}">{esc(t)}</span>' for a, b, t in folio[n])
-    PAGES.append(f'<section class="pg" id="p{n}" aria-label="Page {n}">\n' + '\n'.join(x[1] for x in F) + f'\n<div class="folio">{fo}</div>\n</section>')
+    cap = ''
+    place = lambda a, b: 'right:calc(' + f1(595.28 - b) + '*var(--u))' if a > 400 else 'left:calc(' + f1(a) + '*var(--u))'
+    if n in ('51', '52'):   # captions that sit in the folio line stay; folios go
+        cap = '<div class="cap">' + ''.join(f'<span style="{place(a, b)}">{esc(t)}</span>' for a, b, t in folio[n]) + '</div>'
+        EXT[n].append((820, 830))
+    if n in TRANSLATIONS:
+        F.insert(1, (0, f'<nav class="f langs" style="--fx:28.35;--fy:{"67" if n == "30" else "55"};--fw:260" aria-label="Translations">' + ' '.join(f'<a href="#{i}" lang="{l}">{t}</a>' for i, l, t in TRANSLATIONS[n]) + '</nav>'))
+    a = min(e[0] for e in EXT[n]); b = max(e[1] for e in EXT[n])
+    PAGES.append(f'<section class="pg" id="p{n}" style="--top:{f1(a)};--h:{f1(b - a + GAP)}">\n' + '\n'.join(x[1] for x in F) + cap + '\n</section>')
 json.dump(TARGET, open(f'{src}/target.json', 'w'))
 print('''<!DOCTYPE html>
 <html lang="en">
@@ -204,10 +213,11 @@ print('''<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>2 Cyrillic In The Contemporary</title>
+<title>2 Cyrillic In The Contemporary | Script Parity as a Design Condition</title>
 <link rel="preload" href="fonts/zerko-medium.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+''' + NAV + '''
 <main>
-''' + '\n\n'.join(PAGES) + '\n</main>\n</body>\n</html>')
+''' + '\n\n'.join(PAGES) + '\n</main>\n<aside id="note" aria-live="polite" hidden></aside>\n<script src="essay.js"></script>\n</body>\n</html>')
