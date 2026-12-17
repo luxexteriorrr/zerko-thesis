@@ -195,7 +195,7 @@
 @media (min-width: 1000px) and (max-width: 1500px) { .bar .t, #menu .t { width: 9.5em; } main, #menu { --pin: max(64px, 24px + 4vw); } .run, .figs, .pg { scroll-margin-top: var(--pin); } }
 
 /* figures drawn for the page, in the text's column: several share the width, two by two on phones */
-.sun { display: block; width: 100%; fill: #fff; font: 400 15px Zerko, sans-serif; } .sun path { fill: #000; } .sun .b { font-weight: 700; }
+.sun { display: block; width: 100%; fill: #fff; font: 500 21px Zerko, sans-serif; } .sun path { fill: #000; } .sun .b { font-weight: 700; }
 .ill { display: grid; gap: calc(12 * var(--u)); }
 .fg { margin: calc(16 * var(--u)) 0 calc(18 * var(--u)); max-width: var(--tw, none); text-indent: 0; }
 .ill img { display: block; width: 100%; height: auto; }
