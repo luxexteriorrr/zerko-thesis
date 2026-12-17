@@ -35,8 +35,8 @@ for tab, href, name in re.findall(r'<p( class="tab")?><span class="l"[^>]*>(?:<s
     grey = f'<span class="t65"><a href="{href}">' in p7
     toc += f'<li class="{"i1" if tab else "i0"}{" dim" if grey else ""}"><a href="{href}">{name}</a></li>\n'
 assert toc.count('<li') == p7.count('<a ') - 2 == 21
-# phones: the abstract and the credits are on the opening screen, so it comes first and the prologue's link goes to the poem; the translated passage is left out
-for x, y in (('<li class="i0"><a href="#p1">', '<li class="i0 ph"><a href="#open">Abstract</a></li>\n<li class="i0 ph"><a href="#p2">Prologue</a></li>\n<li class="i0 noph"><a href="#p1">'), ('<li class="i0"><a href="#p5">', '<li class="i0 noph"><a href="#p5">'), ('<li class="i1 dim"><a href="#p55">', '<li class="i1 dim noph"><a href="#p55">')):
+# phones: the abstract and the credits are in the opening section, so it comes first and the prologue's link goes to the poem; the translated passage is left out
+for x, y in (('<li class="i0"><a href="#p1">', '<li class="i0 ph"><a href="#abstract">Abstract</a></li>\n<li class="i0 ph"><a href="#p2">Prologue</a></li>\n<li class="i0 noph"><a href="#p1">'), ('<li class="i0"><a href="#p5">', '<li class="i0 noph"><a href="#p5">'), ('<li class="i1 dim"><a href="#p55">', '<li class="i1 dim noph"><a href="#p55">')):
     assert toc.count(x) == 1; toc = toc.replace(x, y)
 toc += '<li class="i1 dim"><a href="#p65">In Conversation With Anna Khorash</a></li>\n<li class="i1 dim"><a href="#p70">Language Coverage</a></li>\n<li class="i0 ph"><a href="#colophon">Colophon</a></li>\n'
 
@@ -47,10 +47,10 @@ by_id = {m[1]: s for s in secs if (m := re.search(r'<section[^>]* id="(p\d+)"', 
 
 TITLE = re.compile(r'<(div|nav)( id="[^"]*")? class="side (?!verse|fnote)([^"]*)"(.*?)</\1>\n?', re.S)
 ALONE = ('id="p58"', 'id="p63"')   # out of the book's order: they do not belong to the title before them
-# phones: an opening screen with the abstract, without its keywords, the figure of the book's cover over it, and who made it; the rest of the credits close the page
+# phones: an opening screen with the figure of the book's cover and who made it, then the abstract, without its keywords; the rest of the credits close the page
 para = lambda i: re.findall(r'<p[ >].*?</p>', TITLE.sub('', by_id[i]), re.S)
 made, about = para('p1'), para('p5'); assert len(made) == 10 and len(about) == 8
-OPEN = '<section class="f run w500 s9 ph" id="open">\n' + '\n'.join(about[:3]) + '\n<img src="img/cover-figure.svg" width="1422" height="637" alt="">\n<div class="made">' + '\n'.join(made[:4]).replace('Written and designed by ', '') + '</div>\n</section>'
+OPEN = '<section class="f run w500 s9 ph" id="open">\n<div class="face"><img src="img/cover-figure.svg" width="1422" height="637" alt="">\n<div class="made">' + '\n'.join(made[:4]).replace('Written and designed by ', '') + '</div></div>\n' + '\n'.join(about[:3]).replace('<p', '<p id="abstract"', 1) + '\n</section>'
 OWN = '<div class="side own w700 s9-6 ph"><p><span class="l">%s</span></p></div>\n'
 COLOPHON = '<section class="f run w500 s9 ph" id="colophon">\n' + OWN % 'Colophon' + '\n'.join(made[4:]) + '\n</section>'
 # phones: each figure's number stands in brackets above it, so its caption does without
@@ -73,10 +73,10 @@ figcap = lambda no, cap: f'<figcaption><span class="noph">Fig {no}. </span>{cap}
 NN = lambda name, file, d: (f'nn-{file}', 600, 108, f'A line of Latin n standing on a line of Cyrillic н in {name}', f'{name} <span>{d}</span>')
 LETTERS = {
     'p42': [('>Unique', ill('2.4', 'The closer to the centre, the more the two scripts share. After Maxim Zhukov, "The Peculiarities of Cyrillic Letterforms" (1996).', ('table', 599, 631, 'The letters of Latin and Cyrillic in one table, capitals above lower case: Latin on the left, Cyrillic on the right, identical letters in the middle with the similar ones on either side')))],
-    'p48': [('>Yet for Latin', f'<figure class="fg">{LAB % "2.5"}{sun()}{figcap("2.5", "Five kinds of sameness a designer can carry across scripts. After John Hudson, \"Same Difference: Two Scripts, One Type Design.\"")}</figure>'),
-            ('>Weight refers', ill('2.6', 'Cyrillic л in Pragmatica: the diagonal 82, the stem 88.', ('l-pragmatica', 600, 250, 'Cyrillic л in Pragmatica, its two stroke widths enlarged beside it'))),
+    'p48': [('>Weight refers', ill('2.6', 'Cyrillic л in Pragmatica: the diagonal 82, the stem 88.', ('l-pragmatica', 600, 250, 'Cyrillic л in Pragmatica, its two stroke widths enlarged beside it'))),
             ('>Proportion is', ill('2.7', 'Latin n standing on Cyrillic н, at their real widths. In GT Eesti н is wider and the stems drift apart; in Zerko they run through.', NN('GT Eesti', 'eesti', '+11'), NN('Zerko', 'zerko', '−1'))),
-            ('>Featural', ill('2.8', 'GT Eesti Display: the angle that cuts each stroke of з, c and s.', ('cuts-eesti', 600, 196, 'The ends of з, c and s in GT Eesti Display, enlarged')))],
+            ('>Featural', ill('2.8', 'GT Eesti Display: the angle that cuts each stroke of з, c and s.', ('cuts-eesti', 600, 196, 'The ends of з, c and s in GT Eesti Display, enlarged'))),
+            ('>Yet for Latin', f'<figure class="fg">{LAB % "2.5"}{sun()}{figcap("2.5", "Five kinds of sameness a designer can carry across scripts. After John Hudson, \"Same Difference: Two Scripts, One Type Design.\"")}</figure>')],   # last: its words repeat those the others are placed by
     'p54': [('>Following Walter', ill('2.9', 'The space between letters in Latin and Cyrillic, sharp to blurred.', ('space', 1000, 920, 'The space between letters in Latin and Cyrillic, sharp to blurred')))]}
 
 out, open_ = [OPEN], False

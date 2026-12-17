@@ -8,8 +8,6 @@ const where = () => {
   if (now.textContent !== t) now.textContent = t;
 };
 addEventListener('scroll', where, { passive: true }); addEventListener('resize', where); where();
-// the figure lies over the opening screen until the first scroll or tap
-open.classList.toggle('cover', !scrollY); for (const on of ['scroll', 'click']) addEventListener(on, () => open.classList.remove('cover'), { once: true, passive: true });
 menu.addEventListener('click', e => { if (e.target.closest('a')) menu.hidePopover(); });
 
 // On a phone, text that runs on to another page of the book joins up with where it left off.
