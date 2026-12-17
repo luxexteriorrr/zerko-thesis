@@ -310,3 +310,14 @@
 /* the song of the prologue and Pushkin's verse stand in the same way */
 #p2.run > p, #p16.run > p[lang=ru].tab { text-indent: 0; padding-left: 27px; } #p16.run > p[lang=ru].tab .l { margin-left: 0; } #p16.run > p:not([lang=ru]) + p[lang=ru].tab { margin-top: 18px; }
 @media (min-width: 701px) { #p2.run > p, #p16.run > p[lang=ru].tab { padding-left: calc(20 * var(--u)); } #p16.run > p:not([lang=ru]) + p[lang=ru].tab { margin-top: calc(12 * var(--u)); } }
+
+/* resources: one size for all, each on a light grey square, so white pages keep an edge; the name and where it is from under it */
+#board { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 36px 18px; align-items: start; width: calc(100cqw - 36px); margin: 0 0 120px calc((var(--B, 100cqw) - 100cqw) / 2 + 18px); font-weight: 500; font-size: calc(7.5 * var(--u)); line-height: calc(9 * var(--u)); }
+#board a { display: block; color: inherit; text-decoration: none; overflow-wrap: anywhere; } #board a:hover .name { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .15em; }
+#board .pic { display: block; aspect-ratio: 1; box-sizing: border-box; padding: 10%; margin-bottom: 8px; background: #eee; } #board img { display: block; width: 100%; height: 100%; object-fit: contain; }
+#board .name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } #board .host { display: block; color: #767676; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 999px) { #board { font-size: 12px; line-height: 15px; } }
+@media (max-width: 700px) { #board { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 18px 72px; width: auto; } }
+/* no fill on this page's bar: its words turn against what passes behind them, dark on white and light on dark */
+.links .bar.bar { background: none; color: #dce0df; mix-blend-mode: difference; } #resources { scroll-margin-top: 200px; }
+#board { padding-top: 18px; }

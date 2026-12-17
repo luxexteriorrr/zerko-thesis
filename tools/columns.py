@@ -150,7 +150,7 @@ out[i] = out[i].replace('</section>', x[x.index('<p>'):])
 # after 2.4 the Russian and German of 2.1 face each other, as in the book: one chapter, both titles in the left column
 body, n = re.subn(r'(</div></div>)\n\n(<section[^>]* id="p56".*?</section>)\n\n</div>\n\n<div class="ch"><div class="ct"><div class="cb run">(.*?)</div></div>\n\n(<section[^>]* id="p57".*?</section>)',
                   r'\3\1\n\n<div class="two">\n\2\n\n\4\n</div>', '\n\n'.join(out), flags=re.S); assert n == 1
-head, n = re.subn(r'  <ul>.*?</ul>', lambda m: '  <div class="toc"><p>Table of contents</p><ul>\n' + toc + '</ul></div>', h[:a], count=1, flags=re.S); assert n == 1
+head, n = re.subn(r'  <ul>.*?</ul>', lambda m: '  <div class="toc"><p>Table of contents</p><ul>\n' + toc + '<li class="i0"><a href="#resources">Resources</a></li>\n</ul></div>', h[:a], count=1, flags=re.S); assert n == 1
 # each title over its own text: 1 over the chapter's prologue, which needs no name of its own, and 1.1 and 2.1 alone over theirs
 body, n = re.subn(r'Chapter 1 Prologue', '1 The Tool Makes The Letter', body, flags=re.I); assert n == 2, n
 x = 'знал это сам..…»'; assert body.count(x) == 1; body = body.replace(x, 'знал это сам»')   # the poem ends without its dots
@@ -220,7 +220,10 @@ body = body.replace('\u200a', '<span class="noph">\u200a</span>')
 # two pages: the opening takes the chapters of the abstract and the introduction, the thesis the rest
 at = lambda i: body.rindex('<div class="ch">', 0, body.index(f' id="{i}"'))
 a5, a10 = at('p5'), at('p10')
-pages = {'index.html': OPEN + '\n\n' + COLOPHON + '\n\n' + body[a5:a10] + READ + '\n', 'thesis.html': body[:a5] + body[a10:]}
+# the thesis's links, read live from its Are.na channel: resources.js fills the list
+RESOURCES = '''<div id="resources"><div id="board" aria-live="polite"></div></div>
+'''   # named in the bar only
+pages = {'index.html': OPEN + '\n\n' + COLOPHON + '\n\n' + body[a5:a10] + READ + '\n', 'thesis.html': body[:a5] + body[a10:], 'resources.html': RESOURCES}
 for name, text in pages.items():
     page = head + '\n' + text + '\n' + h[z:]
     x = '<a class="t" href="#p1">'; assert page.count(x) == 1; page = page.replace(x, '<a class="t" href="./">')
@@ -233,4 +236,6 @@ for name, text in pages.items():
     # a file's address changes with its content, so a phone never sets the new page with the styles it saved: run this after every change to them
     for f in ('style.css', 'columns.css', 'essay.js'):
         assert page.count(f'"{f}"') == 1; page = page.replace(f'"{f}"', f'"{f}?{hashlib.md5((R / f).read_bytes()).hexdigest()[:8]}"')
+    if name == 'resources.html': x = '<html lang="en">'; assert page.count(x) == 1; page = page.replace(x, '<html lang="en" class="links">')
+    if name == 'resources.html': x = '<script src="essay.js'; assert page.count(x) == 1; page = page.replace(x, f'<script src="resources.js?{hashlib.md5((R / "resources.js").read_bytes()).hexdigest()[:8]}" defer></script>\n' + x)
     (R / name).write_text(page)
