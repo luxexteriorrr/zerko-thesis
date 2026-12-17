@@ -72,7 +72,7 @@ def ill(no, cap, *pics):
 figcap = lambda no, cap: f'<figcaption><span class="noph">Fig {no}. </span>{cap}</figcaption>'
 NN = lambda name, file, d: (f'nn-{file}', 600, 108, f'A line of Latin n standing on a line of Cyrillic н in {name}', f'{name} <span>{d}</span>')
 LETTERS = {
-    'p42': [('>Unique', ill('2.4', 'The closer to the centre, the more the two scripts share. After Maxim Zhukov, "The Peculiarities of Cyrillic Letterforms" (1996).', ('rings', 600, 680, 'The letters of Latin and Cyrillic in one circle: identical at the centre, similar around it, unique outside; Latin on the left, Cyrillic on the right')))],
+    'p42': [('>Unique', ill('2.4', 'The closer to the centre, the more the two scripts share. After Maxim Zhukov, "The Peculiarities of Cyrillic Letterforms" (1996).', ('table', 599, 527, 'The letters of Latin and Cyrillic in one table, capitals above lower case: Latin on the left, Cyrillic on the right, identical letters in the middle with the similar ones on either side')))],
     'p48': [('>Weight refers', ill('2.5', 'Cyrillic л in Pragmatica: the diagonal 82, the stem 88.', ('l-pragmatica', 600, 250, 'Cyrillic л in Pragmatica, its two stroke widths enlarged beside it'))),
             ('>Proportion is', ill('2.6', 'Latin n standing on Cyrillic н, at their real widths. In GT Eesti н is wider and the stems drift apart; in Zerko they run through.', NN('GT Eesti', 'eesti', '+11'), NN('Zerko', 'zerko', '−1'))),
             ('>Featural', ill('2.7', 'GT Eesti Display: the angle that cuts each stroke of з, c and s.', ('cuts-eesti', 600, 196, 'The ends of з, c and s in GT Eesti Display, enlarged')))],
