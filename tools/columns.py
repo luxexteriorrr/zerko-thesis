@@ -72,7 +72,7 @@ def ill(no, cap, *pics, one=''):
 figcap = lambda no, cap: f'<figcaption><span class="noph">Fig {no}. </span>{cap}</figcaption>'
 NN = lambda name, file, d: (f'nn-{file}', 460, 516, f'Latin n over Cyrillic н in {name}', f'{name} <span>{d}</span>')
 LETTERS = {
-    'p42': [('>Unique', ill('2.3a', 'The closer to the centre, the more the two scripts share.', ('rings', 600, 680, 'The letters of Latin and Cyrillic in one circle: identical at the centre, similar around it, unique outside; Latin on the left, Cyrillic on the right')))],
+    'p42': [('>Unique', ill('2.4', 'The closer to the centre, the more the two scripts share. After Maxim Zhukov, "The Peculiarities of Cyrillic Letterforms" (1996).', ('rings', 600, 680, 'The letters of Latin and Cyrillic in one circle: identical at the centre, similar around it, unique outside; Latin on the left, Cyrillic on the right')))],
     'p48': [('>Weight refers', ill('2.5', 'Cyrillic л in Pragmatica: the diagonal 82, the stem 88.', ('l-pragmatica', 474, 513, 'Cyrillic л in Pragmatica'), one=' class="one"')),
             ('>Proportion is', ill('2.6', 'Latin n and Cyrillic н overlaid. The number: how much wider н is.', NN('Pragmatica', 'pragmatica', '−2'), NN('Europa Prima', 'europa', '+3'), NN('GT Eesti', 'eesti', '+11'), NN('Zerko', 'zerko', '−1'))),
             ('>Featural', ill('2.7', 'GT Eesti Display: one cut through both scripts.', ('cuts-eesti', 1816, 893, 'з, c, s, j and t in GT Eesti Display')))],
@@ -80,7 +80,7 @@ LETTERS = {
 
 out, open_ = [OPEN], False
 for s in secs:
-    if re.search(r'id="p1[45]"', s): continue   # the book's plates A and B, the broad-nib drawings, are left out here
+    if re.search(r'id="p(1[45]|43)"', s): continue   # left out here: the book's plates A and B, the broad-nib drawings, and its figure 2.4, which the wheel replaces
     titles = list(TITLE.finditer(s)) if 'run' in s.split('>')[0] else []
     if (titles or any(i in s for i in ALONE)) and open_: out.append('</div>'); open_ = False
     if titles:
