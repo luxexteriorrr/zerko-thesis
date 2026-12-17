@@ -153,11 +153,11 @@
   .ch > :is(#p16, #p30).run { padding-top: 0; scroll-margin-top: calc(var(--bar) + 18px); } .ch > :is(#p16, #p30).run > .own.own { display: none; } .ch > #p12.run { margin-bottom: 18px; } .ch:has(> #p12) { display: flex; flex-direction: column; } .run > .own .tab, .ct .tab { text-indent: 0; } .run > .own .l { margin: 0; }   /* 1 and 1.1 stand together above the prologue, 2 and 2.1 above the preface, a line before these texts */
   /* English only: no language buttons, no second languages, the verse of 1.1 without its translation */
   .langs.langs, .ch > [data-l]:not([data-l=en]), .run > .verse { display: none !important; } .ch > [data-l=en][data-l], .ch > #p2[data-l] { display: block !important; } .ch > #p2-en[data-l] { display: none !important; }   /* English throughout; the prologue and Pushkin's verse in Russian */
-  /* the opening screen, in two of the thesis's colours: the abstract, the cover's figure in black over the window until the first scroll or tap, who made it at the foot; the bar takes the same colour over it */
+  /* the opening screen, in two of the thesis's colours: the cover's figure in black, who made it at the foot, the abstract under them; the bar takes the same colour over it */
   #p1, .ch:has(> #p5) { display: none; }
-  #open.run { display: flex; flex-direction: column; min-height: calc(100svh - var(--bar)); margin: -18px 0 var(--gap); padding-top: 18px; padding-bottom: 18px; background: #47657a; color: #eee6d4; } .bar.first { background: #47657a; color: #eee6d4; }
-  #open > p + p { text-indent: 1.45em; } .made { margin-top: auto; padding-top: 36px; font-weight: var(--body); } .made p { margin: 0; }
-  #open img { display: none; position: fixed; z-index: 2; left: 0; top: calc(50svh - 42.5vw); width: 100%; height: 85vw; object-fit: cover; pointer-events: none; } #open.cover img { display: block; }
+  #open.run { margin: -18px 0 var(--gap); padding-top: 0; padding-bottom: 36px; background: #47657a; color: #eee6d4; } .bar.first { background: #47657a; color: #eee6d4; }
+  #abstract { padding-top: 18px; scroll-margin-top: var(--bar); } #open > p + p { text-indent: 1.45em; } .face { display: flex; flex-direction: column; min-height: calc(100svh - var(--bar)); padding-bottom: 18px; } .made { margin-top: auto; padding-top: 18px; font-weight: var(--body); } .made p { margin: 0; }
+  #open img { display: block; width: 100vw; max-width: none; margin: 0 -18px; height: max(85vw, min(128vw, 100svh - var(--bar) - 108px)); object-fit: cover; }
   /* for now: Zhukov's two title plates, one word in five languages, the six weights and the translated passage are left out */
   #p46, #p47, #p50, #p53, .two { display: none !important; } span.ph { display: inline; }
   /* a chapter's third line is its own, above the title; notes, the quote and what opens chapters 1 and 2 stand one line from their text; the moved paragraph goes straight on */
