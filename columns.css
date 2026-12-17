@@ -111,9 +111,9 @@
 .langs button[aria-pressed=true] { color: var(--ink); } .langs button { margin-right: 1em; } .langs button:hover { color: var(--ink); }
 #menu > .m { z-index: 1; }   /* above the contents, which reach under it */
 .toc .dim { opacity: .6; } .toc .dim:hover { opacity: 1; }
-/* the nine stages after On Methodology: as wide as the text, its words at the text's size (the drawing is 600 units wide) */
-#method { width: var(--tw); margin: 0 0 var(--gap) var(--col); } #method svg { display: block; width: 100%; overflow: visible; fill: currentColor; font: 500 18.5px Zerko, sans-serif; }
-#method path { fill: none; stroke: currentColor; vector-effect: non-scaling-stroke; } #method .loop { stroke: #47657a; stroke-width: 1.5; }
+/* the nine stages after On Methodology: as wide as the text, its words at the text's size (the drawing is 660 units wide) */
+#method { width: var(--tw); margin: 0 0 var(--gap) var(--col); } #method svg { display: block; width: 100%; background: #000; color: #fff; fill: currentColor; font: 500 20.35px Zerko, sans-serif; }
+#method path { fill: none; stroke: currentColor; vector-effect: non-scaling-stroke; }
 
 /* below the three columns: the text as on the desktop; Russian and German of 2.1 are behind its language buttons, so not repeated after 2.4 */
 @media (max-width: 999px) {

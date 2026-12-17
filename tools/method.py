@@ -27,7 +27,7 @@ def square():
         top = {'t': '12px + .74em', 'b': '588px - 2.4em'}.get(y, f'{y}px')
         words += f'<text text-anchor="{anchor}" style="transform: translate({x}px, calc({top}))"><tspan x="0">{n}</tspan>' + ''.join(f'<tspan x="0" dy="1.2em">{l}</tspan>' for l in lines) + '</text>'
     label = 'A way of working in nine parts: ' + '; '.join(' '.join(s[0]) for s in STAGES) + '. Drawing and proofing repeat'
-    return f'<svg viewBox="0 0 600 600" role="img" aria-label="{label}"><path d="{rays}"/><path d="M0 0H600V600H0Z"/>{loop()}{words}</svg>'
+    return f'<svg viewBox="-30 -30 660 660" role="img" aria-label="{label}"><path d="{rays}"/><path d="M0 0H600V600H0Z"/>{loop()}{words}</svg>'
 
 # Hudson's five kinds of sameness, each with a line from the text of 2.3
 KINDS = [('Weight', 'Two scripts drawn', 'to one stroke thickness'), ('Proportion', 'The same construction', 'perceived as equal'), ('Stroke dynamics', 'Where the stroke', 'thickens and thins'),
