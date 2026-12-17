@@ -30,13 +30,13 @@ def square():
     return f'<svg viewBox="0 0 600 600" role="img" aria-label="{label}"><path d="{rays}"/><path d="M0 0H600V600H0Z"/>{loop()}{words}</svg>'
 
 # Hudson's five kinds of sameness, each with a line from the text of 2.3
-KINDS = [('Weight', 'Two scripts drawn', 'to one stroke thickness'), ('Proportion', 'The same construction', 'perceived as equal'), ('Stroke dynamics', 'Where the stroke', 'thickens and thins'),
-         ('Featural', 'How a junction is met', 'or a stroke is ended'), ('Idiomatic', 'One idiom carried from', 'Latin into Cyrillic')]
-def sun(first=18, r=62, lead=25):
+KINDS = [('Weight', 'The two scripts drawn', 'to one stroke thickness'), ('Proportion', 'Letters of the same construction', 'perceived as optically equal'), ('Stroke dynamics', 'How the stroke is modulated, where', 'it thickens and thins along its path'),
+         ('Featural', 'The way a junction is met', 'or a stroke is ended'), ('Idiomatic', 'The same idiom carried unbroken', 'from the Latin into the Cyrillic')]
+def sun(first=18, r=86, lead=18):
     """The kinds as rays around one empty centre; on the left half they are turned over, so that none stands on its head."""
     out = ''
     for k, lines in enumerate(KINDS):
         a = first + 360 / len(KINDS) * k; left = a % 360 > 180; y = -(len(lines) - 1) * lead / 2
-        out += f'<text text-anchor="{"end" if left else "start"}" transform="translate(300 300) rotate({a - 90 + 180 * left:g})">' + ''.join(
+        out += f'<text text-anchor="{"end" if left else "start"}" transform="translate(375 375) rotate({a - 90 + 180 * left:g})">' + ''.join(
             f'<tspan x="{-r if left else r}" {"y" if not i else "dy"}="{f"{y:g}" if not i else lead}"{" class=b" if not i else ""}>{l}</tspan>' for i, l in enumerate(lines)) + '</text>'
-    return f'<svg class="sun" viewBox="0 0 600 600" role="img" aria-label="Five kinds of sameness around one centre: {", ".join(l[0].lower() for l in KINDS)}"><path d="M0 0H600V600H0Z"/>{out}</svg>'
+    return f'<svg class="sun" viewBox="0 0 750 750" role="img" aria-label="Five kinds of sameness around one centre: {", ".join(l[0].lower() for l in KINDS)}"><path d="M0 0H750V750H0Z"/>{out}</svg>'
