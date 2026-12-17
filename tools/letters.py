@@ -1,4 +1,4 @@
-"""The letter figures of 2.3: the letter in a thin line, what the text speaks of in solid black. Needs the compared typefaces installed; run only to redraw img/nn-*, l-pragmatica and cuts-eesti."""
+"""The letter figures of 2.3: black, white and a thin line. Needs the compared typefaces installed; run only to redraw img/nn-*, l-pragmatica and cuts-eesti."""
 import os, pathlib
 from fontTools.ttLib import TTFont
 from fontTools.pens.boundsPen import BoundsPen
@@ -21,16 +21,20 @@ X, BIG = 290, 310 / 88; T = (H - 6) / 2
 save('l-pragmatica', 600, H, f'<path {at} {LINE} d="{d}"/><path {at} d="M135 340h82v66h-82zM399 340h88v66h-88z"/>' + ''.join(
     f'<path d="M{X} {y}h{w * BIG:.1f}v{T}h-{w * BIG:.1f}z"/>' + words(str(w), X + 14, y + T - 16, 30, '#fff') for w, y in ((82, 0), (88, T + 6))))
 
-# н in a thin line; how much wider than n it stands, ten times as large, at its right edge: outside when wider, inside when narrower
+# a line of n standing on a line of н, each at its own width: the stems run through where the two widths agree and drift apart where they do not
 for k in ('pragmatica', 'europa', 'eesti', 'zerko'):
-    (g, d, b), (n, _, _) = glyph(k, 'н'), glyph(k, 'n'); s = 500 / b[3] ; diff = (g.width - n.width) * 1000 / FONT[k]['head'].unitsPerEm; w = abs(diff) * 10 * s; r = (b[2] - b[0]) * s
-    save(f'nn-{k}', 560, 504, f'<path transform="translate({2 - b[0] * s:.1f} 502) scale({s:.4f} {-s:.4f})" {LINE} d="{d}"/><path d="M{2 + r - (w if diff < 0 else 0):.1f} 2h{w:.1f}v500h-{w:.1f}z"/>'); print('  ', round(diff, 1))
+    out = ''
+    for row, c in enumerate('nн'):
+        g, d, b = glyph(k, c); s = 54 / glyph(k, 'н')[2][3]; x = 8 - b[0] * s   # both lines start on the same stem
+        while x < 600: out += f'<path transform="translate({x:.2f} {54 * (row + 1)}) scale({s:.5f} {-s:.5f})" d="{d}"/>'; x += g.width * s
+    save(f'nn-{k}', 600, 108, f'<path d="M0 0h600v108H0z"/><g fill="#fff">{out}</g>'); print('  ', glyph(k, 'н')[0].width - glyph(k, 'n')[0].width)
 
-# the cut that ends a stroke, large; the line it lies on runs through the whole field
-CUTS = {'з': ((33, 443), (66, 355)), 'c': ((396, 347), (442, 430)), 's': ((332, 356), (372, 441))}
-SIDE, GAP, VIEW = 196, 6, 215; out = ''
-for i, (c, ((x0, y0), (x1, y1))) in enumerate(CUTS.items()):
-    _, d, _ = glyph('eesti', c); s = SIDE / VIEW; mx, my = (x0 + x1) / 2, (y0 + y1) / 2; X = i * (SIDE + GAP); dx, dy = x1 - x0, y1 - y0; t = 400 / abs(dy)
-    out += (f'<clipPath id="f{i}"><path d="M{X} 0h{SIDE}v{SIDE}h-{SIDE}z"/></clipPath><g clip-path="url(#f{i})"><g transform="translate({X + SIDE / 2 - mx * s:.2f} {SIDE / 2 + my * s:.2f}) scale({s:.4f} {-s:.4f})"><path d="{d}"/>'
-            f'<path {LINE} d="M{mx - dx * t:.1f} {my - dy * t:.1f}L{mx + dx * t:.1f} {my + dy * t:.1f}"/></g><path {LINE} d="M{X + .6} .6h{SIDE - 1.2}v{SIDE - 1.2}h-{SIDE - 1.2}z"/></g>')
+# the line each stroke end is cut on, run through the field
+CUTS = {'з': [((33, 443), (66, 355)), ((61, 113), (20, 29))], 'c': [((396, 347), (442, 430)), ((442, 32), (396, 115))], 's': [((332, 356), (372, 441)), ((59, 121), (15, 34))]}
+SIDE, GAP, s, out = 196, 6, .29, ''
+for i, (c, cuts) in enumerate(CUTS.items()):
+    _, d, b = glyph('eesti', c); X = i * (SIDE + GAP); rays = ''
+    for (x0, y0), (x1, y1) in cuts: t = 900 / abs(y1 - y0); rays += f'M{x0 - (x1 - x0) * t:.1f} {y0 - (y1 - y0) * t:.1f}L{x0 + (x1 - x0) * t:.1f} {y0 + (y1 - y0) * t:.1f}'
+    out += (f'<clipPath id="f{i}"><path d="M{X} 0h{SIDE}v{SIDE}h-{SIDE}z"/></clipPath><g clip-path="url(#f{i})"><path d="M{X} 0h{SIDE}v{SIDE}h-{SIDE}z"/>'
+            f'<g transform="translate({X + SIDE / 2 - (b[0] + b[2]) / 2 * s:.2f} {SIDE / 2 + (b[1] + b[3]) / 2 * s:.2f}) scale({s} {-s})"><path fill="#fff" d="{d}"/><path {LINE.replace("#000", "#fff")} d="{rays}"/></g></g>')
 save('cuts-eesti', 3 * SIDE + 2 * GAP, SIDE, out)
