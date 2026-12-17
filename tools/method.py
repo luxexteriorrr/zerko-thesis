@@ -28,3 +28,15 @@ def square():
         words += f'<text text-anchor="{anchor}" style="transform: translate({x}px, calc({top}))"><tspan x="0">{n}</tspan>' + ''.join(f'<tspan x="0" dy="1.2em">{l}</tspan>' for l in lines) + '</text>'
     label = 'A way of working in nine parts: ' + '; '.join(' '.join(s[0]) for s in STAGES) + '. Drawing and proofing repeat'
     return f'<svg viewBox="0 0 600 600" role="img" aria-label="{label}"><path d="{rays}"/><path d="M0 0H600V600H0Z"/>{loop()}{words}</svg>'
+
+# Hudson's five kinds of sameness, each with a line from the text of 2.3
+KINDS = [('Weight', 'Two scripts drawn', 'to one stroke thickness'), ('Proportion', 'The same construction', 'perceived as equal'), ('Stroke dynamics', 'Where the stroke', 'thickens and thins'),
+         ('Featural', 'How a junction is met', 'or a stroke is ended'), ('Idiomatic', 'One idiom carried from', 'Latin into Cyrillic')]
+def sun(first=18, r=62, lead=25):
+    """The kinds as rays around one empty centre; on the left half they are turned over, so that none stands on its head."""
+    out = ''
+    for k, lines in enumerate(KINDS):
+        a = first + 360 / len(KINDS) * k; left = a % 360 > 180; y = -(len(lines) - 1) * lead / 2
+        out += f'<text text-anchor="{"end" if left else "start"}" transform="translate(300 300) rotate({a - 90 + 180 * left:g})">' + ''.join(
+            f'<tspan x="{-r if left else r}" {"y" if not i else "dy"}="{f"{y:g}" if not i else lead}"{" class=b" if not i else ""}>{l}</tspan>' for i, l in enumerate(lines)) + '</text>'
+    return f'<svg class="sun" viewBox="0 0 600 600" role="img" aria-label="Five kinds of sameness around one centre: {", ".join(l[0].lower() for l in KINDS)}"><path d="M0 0H600V600H0Z"/>{out}</svg>'

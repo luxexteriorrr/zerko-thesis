@@ -1,6 +1,6 @@
 """index.html, the live page, from data/book.html (what build.py makes): python3 tools/columns.py. Three columns on a desktop: each chapter gets one title that stays on screen, and the contents page becomes the menu."""
 import hashlib, re, pathlib
-from method import square
+from method import square, sun
 R = pathlib.Path(__file__).resolve().parent.parent
 h = (R / 'tools/data/book.html').read_text()
 h = h.replace('<link rel="stylesheet" href="style.css">', '<link rel="stylesheet" href="style.css">\n<link rel="stylesheet" href="columns.css">', 1)
@@ -73,10 +73,11 @@ figcap = lambda no, cap: f'<figcaption><span class="noph">Fig {no}. </span>{cap}
 NN = lambda name, file, d: (f'nn-{file}', 600, 108, f'A line of Latin n standing on a line of Cyrillic н in {name}', f'{name} <span>{d}</span>')
 LETTERS = {
     'p42': [('>Unique', ill('2.4', 'The closer to the centre, the more the two scripts share. After Maxim Zhukov, "The Peculiarities of Cyrillic Letterforms" (1996).', ('table', 599, 631, 'The letters of Latin and Cyrillic in one table, capitals above lower case: Latin on the left, Cyrillic on the right, identical letters in the middle with the similar ones on either side')))],
-    'p48': [('>Weight refers', ill('2.5', 'Cyrillic л in Pragmatica: the diagonal 82, the stem 88.', ('l-pragmatica', 600, 250, 'Cyrillic л in Pragmatica, its two stroke widths enlarged beside it'))),
-            ('>Proportion is', ill('2.6', 'Latin n standing on Cyrillic н, at their real widths. In GT Eesti н is wider and the stems drift apart; in Zerko they run through.', NN('GT Eesti', 'eesti', '+11'), NN('Zerko', 'zerko', '−1'))),
-            ('>Featural', ill('2.7', 'GT Eesti Display: the angle that cuts each stroke of з, c and s.', ('cuts-eesti', 600, 196, 'The ends of з, c and s in GT Eesti Display, enlarged')))],
-    'p54': [('>Following Walter', ill('2.8', 'The space between letters in Latin and Cyrillic, sharp to blurred.', ('space', 1000, 920, 'The space between letters in Latin and Cyrillic, sharp to blurred')))]}
+    'p48': [('>Yet for Latin', f'<figure class="fg">{LAB % "2.5"}{sun()}{figcap("2.5", "Five kinds of sameness a designer can carry across scripts. After John Hudson, \"Same Difference: Two Scripts, One Type Design.\"")}</figure>'),
+            ('>Weight refers', ill('2.6', 'Cyrillic л in Pragmatica: the diagonal 82, the stem 88.', ('l-pragmatica', 600, 250, 'Cyrillic л in Pragmatica, its two stroke widths enlarged beside it'))),
+            ('>Proportion is', ill('2.7', 'Latin n standing on Cyrillic н, at their real widths. In GT Eesti н is wider and the stems drift apart; in Zerko they run through.', NN('GT Eesti', 'eesti', '+11'), NN('Zerko', 'zerko', '−1'))),
+            ('>Featural', ill('2.8', 'GT Eesti Display: the angle that cuts each stroke of з, c and s.', ('cuts-eesti', 600, 196, 'The ends of з, c and s in GT Eesti Display, enlarged')))],
+    'p54': [('>Following Walter', ill('2.9', 'The space between letters in Latin and Cyrillic, sharp to blurred.', ('space', 1000, 920, 'The space between letters in Latin and Cyrillic, sharp to blurred')))]}
 
 out, open_ = [OPEN], False
 for s in secs:
