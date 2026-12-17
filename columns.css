@@ -197,7 +197,7 @@
 /* figures drawn for the page, in the text's column: several share the width, two by two on phones */
 .ill { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: end; gap: calc(12 * var(--u)); }
 .fg { margin: calc(16 * var(--u)) 0 calc(18 * var(--u)); max-width: var(--tw, none); text-indent: 0; }
-.ill img { display: block; width: 100%; height: auto; } .ill .one img { width: 22%; }
+.ill img { display: block; width: 100%; height: auto; }
 .run .ill p, figcaption { margin: calc(5 * var(--u)) 0 0; font: 500 calc(7.5 * var(--u))/calc(9.375 * var(--u)) Zerko, sans-serif; text-indent: 0; } .ill span { white-space: nowrap; }
 @media (max-width: 999px) { .run .ill p, figcaption { margin-top: 6px; font-size: 12px; line-height: 14.4px; } .ill { gap: 18px 12px; } .fg { margin: 24px 0; } :is(.fg, #method) > .lab { margin-bottom: 6px; font-size: 12px; line-height: 14.4px; } }
 @media (max-width: 700px) { .fg { margin: 18px 0; } .ill:has(> :nth-child(4)) { grid-auto-flow: row; grid-template-columns: 1fr 1fr; } }

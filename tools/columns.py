@@ -66,16 +66,16 @@ def figure(s, labs):
     return s
 
 # figures drawn for the page: the paragraph each follows, by its first words, its number, the words under it, and its pictures (file, width, height, what it shows, its own words)
-def ill(no, cap, *pics, one=''):
-    pics = ''.join(f'<div{one}><img src="img/{f}.svg" width="{w}" height="{h}" loading="lazy" alt="{alt}">{"".join(f"<p>{x}</p>" for x in own)}</div>' for f, w, h, alt, *own in pics)
+def ill(no, cap, *pics):
+    pics = ''.join(f'<div><img src="img/{f}.svg" width="{w}" height="{h}" loading="lazy" alt="{alt}">{"".join(f"<p>{x}</p>" for x in own)}</div>' for f, w, h, alt, *own in pics)
     return f'<figure class="fg">{LAB % no}<div class="ill">{pics}</div>{figcap(no, cap)}</figure>'
 figcap = lambda no, cap: f'<figcaption><span class="noph">Fig {no}. </span>{cap}</figcaption>'
-NN = lambda name, file, d: (f'nn-{file}', 460, 516, f'Latin n over Cyrillic н in {name}', f'{name} <span>{d}</span>')
+NN = lambda name, file, d: (f'nn-{file}', 560, 504, f'Cyrillic н in {name}, with its difference in width from Latin n in black', f'{name} <span>{d}</span>')
 LETTERS = {
     'p42': [('>Unique', ill('2.4', 'The closer to the centre, the more the two scripts share. After Maxim Zhukov, "The Peculiarities of Cyrillic Letterforms" (1996).', ('rings', 600, 680, 'The letters of Latin and Cyrillic in one circle: identical at the centre, similar around it, unique outside; Latin on the left, Cyrillic on the right')))],
-    'p48': [('>Weight refers', ill('2.5', 'Cyrillic л in Pragmatica: the diagonal 82, the stem 88.', ('l-pragmatica', 474, 513, 'Cyrillic л in Pragmatica'), one=' class="one"')),
-            ('>Proportion is', ill('2.6', 'Latin n and Cyrillic н overlaid. The number: how much wider н is.', NN('Pragmatica', 'pragmatica', '−2'), NN('Europa Prima', 'europa', '+3'), NN('GT Eesti', 'eesti', '+11'), NN('Zerko', 'zerko', '−1'))),
-            ('>Featural', ill('2.7', 'GT Eesti Display: one cut through both scripts.', ('cuts-eesti', 1816, 893, 'з, c, s, j and t in GT Eesti Display')))],
+    'p48': [('>Weight refers', ill('2.5', 'Cyrillic л in Pragmatica: the diagonal 82, the stem 88.', ('l-pragmatica', 600, 250, 'Cyrillic л in Pragmatica, its two stroke widths enlarged beside it'))),
+            ('>Proportion is', ill('2.6', 'Cyrillic н. In black, its difference in width from Latin n, ten times enlarged: outside the letter when н is wider, inside when narrower.', NN('Pragmatica', 'pragmatica', '−2'), NN('Europa Prima', 'europa', '+3'), NN('GT Eesti', 'eesti', '+11'), NN('Zerko', 'zerko', '−1'))),
+            ('>Featural', ill('2.7', 'GT Eesti Display: the cut that ends з, c and s.', ('cuts-eesti', 600, 196, 'The ends of з, c and s in GT Eesti Display, enlarged')))],
     'p54': [('>Following Walter', ill('2.8', 'The space between letters in Latin and Cyrillic, sharp to blurred.', ('space', 1000, 920, 'The space between letters in Latin and Cyrillic, sharp to blurred')))]}
 
 out, open_ = [OPEN], False
