@@ -1,12 +1,12 @@
 /* three columns for the desktop: titles and captions | text | notes. What every width shares, then tablets and phones, stand at the end. Loaded after style.css */
 @media (min-width: 1000px) {
-  /* --B the block, --left and --notes share what the text leaves; the notes stop short of Menu, which has no fill */
+  /* --B the block, --left and --notes share what the text leaves; then both move 64px right, into the room kept beside the notes */
   body { overflow-x: clip; }   /* trailing spaces on the number pages */
   .bar, #menu { --u: calc(min(100cqw, var(--max)) / 595.28); }
   /* the thesis title and Menu are set as the chapter titles are, so they share a line in every browser; #dce0df turns into the ink, as the bar inverts */
   .bar > *, #menu > .t, #menu > .m { font-size: calc(9.6 * var(--u)); line-height: calc(12 * var(--u)); } .bar { color: #dce0df; }
   main, #menu, .bar { --u0: var(--u); --B: min(100cqw - 36px, 1560px); --tw: calc(292 * var(--u)); --g1: calc(14 * var(--u)); --g2: calc(20 * var(--u));
-    --rest: calc(var(--B) - var(--tw) - var(--g1) - var(--g2) - 76px); --left: calc(var(--rest) * .52); --notes: calc(var(--rest) * .48);
+    --rest: calc(var(--B) - var(--tw) - var(--g1) - var(--g2) - 76px); --left: calc(var(--rest) * .52 + 64px); --notes: calc(var(--rest) * .48);
     --col: calc(var(--left) + var(--g1)); }
   main { max-width: none; width: var(--B); }
 
