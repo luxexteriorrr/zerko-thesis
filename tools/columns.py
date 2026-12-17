@@ -74,7 +74,7 @@ NN = lambda name, file, d: (f'nn-{file}', 600, 108, f'A line of Latin n standing
 LETTERS = {
     'p42': [('>Unique', ill('2.4', 'The closer to the centre, the more the two scripts share. After Maxim Zhukov, "The Peculiarities of Cyrillic Letterforms" (1996).', ('rings', 600, 680, 'The letters of Latin and Cyrillic in one circle: identical at the centre, similar around it, unique outside; Latin on the left, Cyrillic on the right')))],
     'p48': [('>Weight refers', ill('2.5', 'Cyrillic л in Pragmatica: the diagonal 82, the stem 88.', ('l-pragmatica', 600, 250, 'Cyrillic л in Pragmatica, its two stroke widths enlarged beside it'))),
-            ('>Proportion is', ill('2.6', 'Latin n standing on Cyrillic н. Where the two are equally wide the stems run through; where they are not, they drift apart.', NN('Pragmatica', 'pragmatica', '−2'), NN('Europa Prima', 'europa', '+3'), NN('GT Eesti', 'eesti', '+11'), NN('Zerko', 'zerko', '−1'))),
+            ('>Proportion is', ill('2.6', 'Latin n standing on Cyrillic н, at their real widths. In GT Eesti н is wider and the stems drift apart; in Zerko they run through.', NN('GT Eesti', 'eesti', '+11'), NN('Zerko', 'zerko', '−1'))),
             ('>Featural', ill('2.7', 'GT Eesti Display: the angle that cuts each stroke of з, c and s.', ('cuts-eesti', 600, 196, 'The ends of з, c and s in GT Eesti Display, enlarged')))],
     'p54': [('>Following Walter', ill('2.8', 'The space between letters in Latin and Cyrillic, sharp to blurred.', ('space', 1000, 920, 'The space between letters in Latin and Cyrillic, sharp to blurred')))]}
 
