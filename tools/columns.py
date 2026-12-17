@@ -50,7 +50,7 @@ ALONE = ('id="p58"', 'id="p63"')   # out of the book's order: they do not belong
 # phones: an opening screen with the figure of the book's cover and who made it, then the abstract, without its keywords; the rest of the credits close the page
 para = lambda i: re.findall(r'<p[ >].*?</p>', TITLE.sub('', by_id[i]), re.S)
 made, about = para('p1'), para('p5'); assert len(made) == 10 and len(about) == 8
-OPEN = '<section class="f run w500 s9 ph" id="open">\n<div class="face"><img src="img/cover-figure.svg" width="1422" height="637" alt="">\n<div class="made">' + '\n'.join(made[:4]).replace('Written and designed by ', '') + '</div></div>\n' + '\n'.join(about[:3]).replace('<p', '<p id="abstract"', 1) + '\n</section>'
+OPEN = '<section class="f run w500 s9 ph" id="open">\n<div class="face"><img src="img/cover-figure.svg?brown" width="1422" height="637" alt="">\n<div class="made">' + '\n'.join(made[:4]).replace('Written and designed by ', '') + '</div></div>\n' + '\n'.join(about[:3]).replace('<p', '<p id="abstract"', 1) + '\n</section>'
 OWN = '<div class="side own w700 s9-6 ph"><p><span class="l">%s</span></p></div>\n'
 COLOPHON = '<section class="f run w500 s9 ph" id="colophon">\n' + OWN % 'Colophon' + '\n'.join(made[4:]) + '\n</section>'
 # phones: each figure's number stands in brackets above it, so its caption does without
