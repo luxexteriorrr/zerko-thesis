@@ -5,7 +5,7 @@
   .bar, #menu { --u: calc(min(100cqw, var(--max)) / 595.28); }
   /* the thesis title and Menu are set as the chapter titles are, so they share a line in every browser; #dce0df turns into the ink, as the bar inverts */
   .bar > *, #menu > .t, #menu > .m { font-size: calc(9.6 * var(--u)); line-height: calc(12 * var(--u)); } .bar { color: #dce0df; }
-  main, #menu { --u0: var(--u); --B: min(100cqw - 36px, 1560px); --tw: calc(292 * var(--u)); --g1: calc(14 * var(--u)); --g2: calc(20 * var(--u));
+  main, #menu, .bar { --u0: var(--u); --B: min(100cqw - 36px, 1560px); --tw: calc(292 * var(--u)); --g1: calc(14 * var(--u)); --g2: calc(20 * var(--u));
     --rest: calc(var(--B) - var(--tw) - var(--g1) - var(--g2) - 76px); --left: calc(var(--rest) * .52); --notes: calc(var(--rest) * .48);
     --col: calc(var(--left) + var(--g1)); }
   main { max-width: none; width: var(--B); }
@@ -58,8 +58,8 @@
 
   /* the menu is the table of contents, set as on its page: title in the left column, entries on the text's edge */
   .toc { position: relative; width: var(--B); margin: 0 auto; padding: var(--pin) 0 40px; font-weight: 500; font-size: calc(9 * var(--u)); line-height: calc(12.75 * var(--u)); }
-  #menu .toc p { position: absolute; margin: 0; font-weight: 700; font-size: calc(9.6 * var(--u)); } #menu .toc ul { padding: 0 0 0 var(--col); }
-  #menu .toc .i1 { padding-left: calc(36 * var(--u)); } .toc .dim { opacity: .6; } .toc .dim:hover { opacity: 1; }
+  #menu .toc p { position: absolute; margin: 0; font-weight: var(--accent); font-size: calc(9.6 * var(--u)); } #menu .toc ul { padding: 0 0 0 var(--col); }
+  #menu .toc .i1 { padding-left: calc(36 * var(--u)); }
   #p8 > .hang { --s: 12; --l: 14 !important; font-size: calc(12 * var(--u)); line-height: calc(14 * var(--u)); text-indent: 0; margin: calc(12 * var(--u)) 0 calc(12 * var(--u)) calc(-1 * var(--col)); max-width: calc(var(--col) + var(--tw)); }
   /* the notes, on the right, first line level with the line that calls them */
   .run .fnote, .run .fnote.low { --s: 7.5; --l: 9 !important; float: right; clear: right; width: var(--notes);
@@ -110,10 +110,22 @@
 .ch:not([data-on]) .cb > [data-l] ~ [data-l], .ch:not([data-on]) > .alt, .f.out.out, .out, #p13, #p63 { display: none; }
 .langs button[aria-pressed=true] { color: var(--ink); } .langs button { margin-right: 1em; } .langs button:hover { color: var(--ink); }
 #menu > .m { z-index: 1; }   /* above the contents, which reach under it */
-.toc .dim { opacity: .6; } .toc .dim:hover { opacity: 1; }
 /* the nine stages after On Methodology: as wide as the text, its words at the text's size (the drawing is 600 units wide) */
 #method { width: var(--tw); margin: 0 0 var(--gap) var(--col); } #method svg { display: block; width: 100%; overflow: visible; fill: currentColor; font: 500 18.5px Zerko, sans-serif; }
-#method path { fill: none; stroke: currentColor; vector-effect: non-scaling-stroke; } #method .loop { stroke: #47657a; stroke-width: 1.5; }
+#method path { fill: none; stroke: currentColor; vector-effect: non-scaling-stroke; } #method .loop { stroke: var(--grey); stroke-width: 1.5; }
+
+:is(.toc, .bar) .tn { display: inline-block; width: .9em; } :is(.toc .i1, .bar) .tn { width: 1.55em; }   /* the numbers in the menu and the bar stand in a column, so the titles line up */
+
+.side.side :has(> .tn) { display: grid !important; grid-template-columns: 1.83em 1fr; height: auto; margin: 0; white-space: normal; } .side.side .tab:has(.tn) { text-indent: 0; } .side.side .l:has(.tn) { margin-left: 0; }   /* and so do the numbers of the titles in the text */
+
+/* the opening page: one colour throughout, the grey of the second Zhukov plate, with everything on it in cream; the first screen has the figure whole and who made it */
+.opening { --ink: var(--cream); --paper: var(--grey); } .opening, .opening body, .opening #note { background: var(--paper); }
+.opening .bar.bar { background: var(--paper); color: var(--ink); mix-blend-mode: normal; }
+.opening :is(.cb, .ct)::before { background: var(--paper); } .opening a:hover { color: inherit; text-decoration: underline; }
+#open { display: flex; flex-direction: column; min-height: calc(100svh - var(--bar) - 20px); margin-bottom: var(--gap, 60px); padding-bottom: 18px; }
+#open img { display: block; flex: 1 1 0; min-height: 0; width: 100%; object-fit: contain; }
+#open .made { --l: 12.75; --k: 10; padding: 18px 0 0 var(--col); font: 500 calc(9 * var(--u))/calc(12.75 * var(--u)) Zerko, sans-serif; } #open .l { height: auto; line-height: inherit; }
+#read { font-weight: var(--accent); } #read a { text-decoration: underline; text-decoration-thickness: .08em; text-underline-offset: .18em; }
 
 /* below the three columns: the text as on the desktop; Russian and German of 2.1 are behind its language buttons, so not repeated after 2.4 */
 @media (max-width: 999px) {
@@ -126,12 +138,13 @@
   .alt { --ps: 16px; --pl: 21px; }
   .covers .pic img { aspect-ratio: .7479; object-fit: contain; object-position: top; } .under { display: block; margin-top: 4px; font: 500 12px/15px Zerko, sans-serif; } .under span { display: none; }
   :is(#fig1-4, #fig1-5) .pics { grid-template-columns: 1fr 1fr; align-items: start; } :is(#fig1-4, #fig1-5) .pic { width: 100%; } #fig1-4 .pics { grid-template-rows: auto 1fr; } #fig1-4 .pic:first-child { grid-row: span 2; }
-  #menu .toc { position: relative; font-weight: 500; } #menu .toc p { margin: 0; font-weight: 700; }
+  #menu .toc { position: relative; font-weight: 500; } #menu .toc p { margin: 0; font-weight: var(--accent); }
 }
 
 /* tablets: the titles with language buttons stand in the left column, over the room the text keeps for them */
 @media (min-width: 701px) and (max-width: 999px) {
   .ch { position: relative; } .ch:has(> [data-l]) > .ct { position: absolute; top: 0; left: calc(28.35 * var(--u)); width: calc(var(--lw) * var(--u)); } .cb.run { display: block; width: auto; margin: 0; padding: 0; } .cb > .side { float: none; margin-left: 0; }
+  #open .made { padding-left: calc(var(--ax) * var(--u)); } .bar.first .s { display: none; }
   #menu .toc p { position: absolute; top: 18px; left: max(18px, 50% - 14.73cqw); }
   #method { width: auto; margin: 0 18px calc(60 * var(--u)) calc(var(--ax) * var(--u)); }
   /* one paragraph in four languages, two by two from the text's edge */
@@ -150,19 +163,16 @@
   :root { --body: 500; } .run > p { text-wrap: wrap; font-weight: var(--body); } .run > .lead { font-size: 15px; line-height: 18px; }   /* one size and weight for all running text; no hyphens; with text-wrap: pretty Safari leaves the lines short */
   #method { width: auto; margin: 0 18px var(--gap); } #method svg { font-size: 22px; }
   .ph, #fig1-2 .lab { display: block; } .noph { display: none !important; }
-  .ch > :is(#p16, #p30).run { padding-top: 0; scroll-margin-top: calc(var(--bar) + 18px); } .ch > :is(#p16, #p30).run > .own.own { display: none; } .ch > #p12.run { margin-bottom: 18px; } .ch:has(> #p12) { display: flex; flex-direction: column; } .run > .own .tab, .ct .tab { text-indent: 0; } .run > .own .l { margin: 0; }   /* 1 and 1.1 stand together above the prologue, 2 and 2.1 above the preface, a line before these texts */
+  .run > .own .tab, .ct .tab { text-indent: 0; } .run > .own .l { margin: 0; }
   /* English only: no language buttons, no second languages, the verse of 1.1 without its translation */
   .langs.langs, .ch > [data-l]:not([data-l=en]), .run > .verse { display: none !important; } .ch > [data-l=en][data-l], .ch > #p2[data-l] { display: block !important; } .ch > #p2-en[data-l] { display: none !important; }   /* English throughout; the prologue and Pushkin's verse in Russian */
-  /* the opening screen, in two of the thesis's colours: the cover's figure whole, arms out to both margins, who made it at the foot, the abstract under them; the bar takes the same colour over it */
-  #p1, .ch:has(> #p5) { display: none; }
-  #open.run { margin: -18px 0 var(--gap); padding-top: 0; padding-bottom: 36px; background: #d3a6a1; color: #503c29; } .bar.first { background: #d3a6a1; color: #503c29; }
-  #abstract { padding-top: 18px; scroll-margin-top: var(--bar); } #open > p + p { text-indent: 1.45em; } .face { display: flex; flex-direction: column; min-height: calc(100svh - var(--bar)); padding-bottom: 18px; } .made { padding-top: 18px; font-weight: var(--body); } .made p { margin: 0; line-height: 16px; }
-  #open img { display: block; width: 100%; height: auto; margin: auto 0; }
+  #p5 > .gap, #p5 > .gap ~ p { display: none; }   /* the keywords */
+  #open .made { padding: 0 18px; font: var(--body) 15px/16px Zerko, sans-serif; } #read.run > p { font-weight: var(--accent); }
   /* for now: Zhukov's two title plates, one word in five languages, the six weights and the translated passage are left out */
   #p46, #p47, #p50, #p53, .two { display: none !important; } span.ph { display: inline; }
-  /* a chapter's third line is its own, above the title; notes, the quote and what opens chapters 1 and 2 stand one line from their text; the moved paragraph goes straight on */
+  /* a chapter's third line is its own, above the title; notes, the quote and what opens chapters 1 and 2 stand one line from their text */
   .ch > .run:not(.cb):has(> .own:first-child) { padding-top: 18px; scroll-margin-top: var(--bar); } .run > .side.own { margin-bottom: 18px; } .run > .side.own, .cb > .side.side { font-size: 15px; line-height: 18px; } .run > .side.own:has(+ .own:not(.langs)) { margin-bottom: 0; }
-  .f.run:has(+ .notes), .f.run:has(+ .quote), .quote.pg, #p28.pg { margin-bottom: 18px; } .f.run > .gap.gap, .quote .f .gap.gap { margin-top: 18px; } #verdict.run { margin-bottom: 0; } #verdict + .run.run > p:first-child { text-indent: 1.45em; }
+  .f.run:has(+ .notes), .f.run:has(+ .quote), .quote.pg { margin-bottom: 18px; } .f.run > .gap.gap, .quote .f .gap.gap { margin-top: 18px; }
   /* a paragraph with nothing above it has no indent; the typefaces of 2.1 and the five kinds of sameness in 2.3 stand apart by a line */
   .f.run > p:first-child { text-indent: 0; }
   .quote .f.f { --k: 10; font-size: 15px; line-height: 18px; font-weight: 900; text-align: right; }   /* the body's size and tracking, in Black */
@@ -170,7 +180,7 @@
   .run .who, .run .who.right { position: absolute; left: calc(-1 * var(--in)); margin: 0; line-height: inherit; } .run > p:has(> .who) { margin-top: 10px; }   /* who speaks */
   #p53 { display: grid; grid-template-columns: var(--in) 1fr; row-gap: 20px; } #p53 .f { margin: 0; --ps: 15px !important; --pl: 18px !important; } #p53 .s7-5 { grid-column: 1; --ps: 11px !important; } #p53 .s8 { grid-column: 2; } #p53 > :nth-child(2) { display: none; } #p53 { grid-auto-flow: dense; }   /* each weight beside its name; the size named there is the book's */
   .ch > .ct.ct { display: none; } .ch:has(> [data-l]) > .run > .own { display: block; } .ch:has(> #p28) > .ct.ct { display: block; padding: 18px 18px 0; } .ch:has(> #p28) > .ct .side { margin-bottom: 18px; } .cb.run { display: block; width: auto; margin: 0; padding: 0; } .cb > .side { --ps: 16px; --pl: 21px; }
-  .f.run .fn { padding: 4px 2px; margin: 0 -2px 0 -1px; }   /* a hair space before every note's number */
+  .f.run .fn { padding: 4px 2px; margin: 0 -2px 0 -2.5px; }   /* close to its word */
   /* the notes, after their chapter, at the captions' size; a number in the text goes to its note, the note's number goes back */
   .notes .fnote.fnote { display: block; margin: 0 0 4px; padding-left: 2em; text-indent: -2em; font-size: 12px; line-height: 14.4px; } .f.figs, .pg .s7-5 { --pl: 14.4px !important; }   /* the body's 1.2, for notes and captions */ .notes .no { display: inline-block; width: 2em; margin: 0; }
   .notes .fnote, .fn { scroll-margin-top: calc(var(--bar) + 18px); }
@@ -184,11 +194,12 @@
   #p50 .f:not(.keep) { position: static; width: auto; font-size: 12px; line-height: 15px; text-align: left; } #p50 > .f:nth-child(5) { display: none; }
   #p50 p:nth-child(1) { grid-area: 2 / 1; } #p50 p:nth-child(2) { grid-area: 2 / 2; } #p50 p:nth-child(3) { grid-area: 4 / 1; } #p50 p:nth-child(5) { grid-area: 4 / 2; } #p50 p:nth-child(4) { grid-area: 6 / 1; }
   #p50 > .f:nth-child(2) { grid-area: 1 / 1; } #p50 > .f:nth-child(3) { grid-area: 1 / 2; } #p50 > .f:nth-child(4) { grid-area: 3 / 1; } #p50 > .f:nth-child(7) { grid-area: 3 / 2; } #p50 > .f:nth-child(6) { grid-area: 5 / 1; } #p50 > .f:is(:nth-child(4), :nth-child(6), :nth-child(7)) { margin-top: 18px; }
-  .pics, .pair .pics, .covers .pics { gap: 18px 10px; } #p42 .br + .l { padding-left: 1.45em; } #p52 .caption > div { display: flex; flex-direction: column-reverse; }
+  .pics, .pair .pics, .covers .pics { gap: 18px 10px; } #p42 .br + .l { padding-left: 1.45em; }
   .bar .m::after, #menu > .m::after { content: ''; position: absolute; inset: -14px -18px; }   /* room for a thumb, 76 by 48 */
   #menu .toc ul { font-size: 15px; line-height: 18px; letter-spacing: .01em; font-weight: var(--body); }   /* as the running text */
+  .bar, #menu { font-size: 15px; } #p72 .f { --ps: 15px !important; --pl: 18px !important; }   /* phones have two sizes: 15 and 12 */
   .f.figs > .lab { margin: 0 0 -6px; }
-  #menu .toc p { padding: 14px 18px 0; } #menu .toc ul { margin: 0; padding: 18px 18px 40px; } #menu .toc .i1 { padding-left: 1.45em; }
+  #menu .toc p { padding: 14px 18px 0; } #menu .toc ul { margin: 0; padding: 18px 18px 40px; } #menu .toc .i1 { padding-left: 1.18em; }
 }
 @media (min-width: 2400px) { main, #menu { --pin: 18px; } }
 /* narrow windows: the thesis title takes two lines, to stay clear of the text */
@@ -202,3 +213,100 @@
 .run .ill p, figcaption { margin: calc(5 * var(--u)) 0 0; font: 500 calc(7.5 * var(--u))/calc(9.375 * var(--u)) Zerko, sans-serif; text-indent: 0; } .ill span { white-space: nowrap; }
 @media (max-width: 999px) { .run .ill p, figcaption { margin-top: 6px; font-size: 12px; line-height: 14.4px; } .ill { gap: 18px 12px; } .fg { margin: 24px 0; } :is(.fg, #method) > .lab { margin-bottom: 6px; font-size: 12px; line-height: 14.4px; } }
 @media (max-width: 700px) { .fg { margin: 18px 0; } }
+
+/* big titles (trial, 17 Dec): the number small in the left column, the title at twice the text's size on the text's edge, over its chapter. Delete from here to the end to go back */
+@media (min-width: 701px) {
+  .ct.ct:has(.w700) { display: block; position: static !important; width: auto !important; overflow: visible; } .ct:has(.w700)::before, .ct:has(.w700) .cb::before { content: none; } .ch .own.own { display: none !important; }
+  .ct:has(.w700) .cb.cb { --s: 18; --l: 20; visibility: visible; position: static; display: grid; grid-template-columns: var(--edge) minmax(0, 1fr); align-items: baseline; width: auto; margin: 0; padding: 0 0 calc(14 * var(--u)); }
+  .ct:has(.w700) .cb > .side.side { --s: 18 !important; --l: 20 !important; float: none; grid-column: 1 / -1; width: auto !important; margin: 0; padding-left: var(--edge); font-size: calc(18 * var(--u)); line-height: calc(20 * var(--u)); letter-spacing: -.01em; text-wrap: balance; }
+  .ct .side.side .l.l { display: block; height: auto; margin: 0; line-height: inherit; } .ct .side.side.side.side :has(> .tn) { grid-template-columns: var(--edge) minmax(0, 1fr); align-items: baseline; margin-left: calc(-1 * var(--edge)); }
+  .ct .side.side .tn { line-height: 1; }   /* or the small number opens the lines up */
+  .ct .tn, .cb > .w700:not([data-l]) + .w700.w700 { font-size: calc(9 * var(--u)) !important; letter-spacing: 0; }
+  .cb > .w700:not([data-l]):has(+ .w700) { grid-area: 1 / 1; } .cb > .w700:not([data-l]) + .w700.w700 { grid-area: 1 / 1; width: calc(var(--edge) - 10 * var(--u)) !important; padding: 0; }   /* the appendix's number, where the chapters have theirs */
+  .ct:has(.w700) .cb > .langs.langs { font-size: calc(7.5 * var(--u)); line-height: calc(9.38 * var(--u)); letter-spacing: 0; margin-top: calc(6 * var(--u)); }
+  .ct:has(.w700) + * { scroll-margin-top: calc(var(--pin, var(--bar)) + var(--th, 60px) + 18px) !important; }
+}
+@media (min-width: 1000px) {
+  main { --edge: var(--col); } main, .bar { --pin: var(--bar); }
+  .ch .figs .caption { top: calc(var(--pin) + 5px); } .run > .lead { margin-left: 0; max-width: var(--tw); }
+  /* white, as on tablets and phones, so the section's name can stand in it, on the text's edge */
+  .bar { background: #fff; color: var(--ink); mix-blend-mode: normal; height: var(--pin); margin-bottom: calc(84px - var(--pin)); } .bar .s { display: block; left: calc((100cqw - var(--B)) / 2 + var(--col)); } .bar.first .s { display: none; }
+  /* the Russian and the German of 2.1, each over its own column */
+  .ch:has(> .two > #p56) .cb.cb { grid-template-columns: 1fr 1fr; column-gap: calc(11.99 * var(--u)); margin-left: var(--col); --edge: calc(26 * var(--u)); } .ch:has(> .two > #p56) .cb > .w700.w700 { grid-column: auto; grid-row: 1; width: auto !important; padding: 0 0 0 var(--edge); font-size: calc(18 * var(--u)) !important; letter-spacing: -.01em; }
+}
+@media (min-width: 1000px) and (max-width: 1500px) { main, .bar { --pin: max(64px, 24px + 4vw); } }
+@media (min-width: 701px) and (max-width: 999px) { main { --edge: calc(181.63 * var(--u)); } .ct.ct:has(.w700) { margin: 0 18px 0 calc(28.35 * var(--u)); } .run > .lead { margin-left: 0; } }
+@media (max-width: 700px) {
+  .ch .run > .side.own.w700, .ch .cb > .side.side.w700 { font-size: 24px; line-height: 27px; letter-spacing: -.01em; text-wrap: balance; } .side.side :has(> .tn) { grid-template-columns: 27px minmax(0, 1fr); align-items: baseline; } .side.side .tn, .ch .run > .own.w700 + .side.own.w700 { font-size: 12px; letter-spacing: 0; }   /* the numbers at the notes' size, half the title's */
+  .side.side .tn { line-height: 1; }   /* or the small number opens the lines up */
+  #p28.pg { scroll-margin-top: calc(var(--bar) + 90px); }
+  /* the menu's list is set as the titles are; its numbers stand in one column, without the indent */
+  #menu .toc ul { font-size: 24px; line-height: 27px; letter-spacing: -.01em; font-weight: var(--accent); } #menu .toc .i1 { padding-left: 0; } #menu .toc li:has(.tn) a { display: grid; grid-template-columns: 27px minmax(0, 1fr); align-items: baseline; } #menu .toc .tn { width: auto; font-size: 12px; line-height: 1; letter-spacing: 0; }
+}
+
+/* phones: every distance on the page is one of four, each about twice the last: 6 inside a figure and between notes, 18 (a line) between what belongs together, 36 around figures, 72 before a title */
+@media (max-width: 700px) {
+  .f.figs { gap: 6px; } .f.figs.f > .lab { margin: 0; } .caption div + div { margin-top: 6px; } .under { margin-top: 6px; } .close.f .pics { gap: 6px; } .notes .fnote.fnote { margin-bottom: 6px; }
+  .run > .small.small, .run > p:has(> .who) { margin-top: 18px; }
+  .run .fg { margin: 36px 0; }
+  .ch > .run:not(.cb):has(> .own:first-child) { padding-top: 36px; scroll-margin-top: calc(var(--bar) - 18px); } .ch:has(> #p28) > .ct.ct { padding-top: 36px; }
+}
+
+/* the bibliography, set as the notes: every line after the first stands in, so that the names can be run down */
+#p62.run.run > .small { --s: 7.5; --k: 10; font-size: calc(7.5 * var(--u)); line-height: 1.2; letter-spacing: .01em; font-weight: 400; margin-top: .5em; padding-left: 2em; text-indent: -2em; } #p62.run.run > .gap { margin-top: calc(12.75 * var(--u)); } #p62.run > .small .l { line-height: inherit; }
+@media (max-width: 700px) { #p62.run.run > .small { font-size: 12px; } #p62.run.run > .gap { margin-top: 18px; } }
+
+/* the desktop by the phone's rules (trial, 17 Dec): the text on a line of 12, every distance a third of it, one, two or four lines, and no paragraph stands out to the left. Delete from here to the end to go back */
+@media (min-width: 1000px) {
+  .run.s9.s9 > p:not(.lead), .run.s8.k5.k5 > p { --l: 12; } .run > .verse.verse { --l: 12 !important; margin-top: calc(-48 * var(--u)); } #open .made { --l: 12; line-height: calc(12 * var(--u)); } #p62.run.run > .gap { margin-top: calc(12 * var(--u)); }
+  main { --gap: calc(24 * var(--u0)); } .ct.ct:has(.w700) { padding-top: calc(24 * var(--u)); } .ct:has(.w700) .cb.cb { padding-bottom: calc(12 * var(--u)); }
+  .run .fnote.fnote.end { margin-bottom: calc(-12 * var(--u)); }
+  .run .fg { margin: calc(24 * var(--u)) 0; } .run .ill p, figcaption { margin-top: calc(4 * var(--u)); } .caption div + div { margin-top: calc(4 * var(--u)); } .close.f .pics { gap: calc(4 * var(--u)); } .pics { gap: calc(12 * var(--u)); }
+  .run > p:has(> .who) { margin-top: calc(12 * var(--u)); }
+}
+@media (min-width: 701px) {
+  .run > .hang.hang { text-indent: calc(13 * var(--u)); } .run > .fg + .hang.hang { text-indent: 0; }
+  #p8 > .hang.hang { text-indent: 0; margin-left: 0; max-width: var(--tw, calc(330 * var(--u))); }
+}
+
+/* every width, as on phones (17 Dec): English only, without the keywords, the two title plates, the word in five languages, the six weights, the translated passage and the second languages. Take a name off the list to bring it back */
+#p46, #p47, #p50, #p53, #p5 > .gap, #p5 > .gap ~ p, .two, .ch:has(#p56), .langs.langs, .run > .verse, #p28 > .f:not([lang=en]), #p28 .lang { display: none !important; }
+/* chapter 2 opens in the body's type, as on phones */
+#p28#p28 .f { font-weight: var(--body, 500); letter-spacing: .01em; padding: 0; }
+@media (min-width: 701px) { #p28#p28 { display: block; max-width: none; } #p28#p28 .f.f > p { max-width: var(--tw, calc(330 * var(--u))); } #p28#p28 .f.f, #p28#p28 .f.f > p, #p28#p28 .f.f .l { font-size: calc(9 * var(--u)); line-height: calc(12 * var(--u)); text-wrap: wrap; } }
+@media (min-width: 701px) and (max-width: 999px) { #p28#p28 { margin-bottom: calc(48 * var(--u)); } }
+
+/* as on phones: a title's number stands on the text's edge and its words 20 units in; on the desktop so do the bar's and the menu's. The appendix's number goes under its title */
+@media (min-width: 701px) {
+  .ct .side.side.side.side.side :has(> .tn) { grid-template-columns: calc(20 * var(--u)) minmax(0, 1fr); margin-left: 0; }
+  .cb.cb > .w700:not([data-l]) + .w700.w700 { grid-area: 2 / 1 / auto / -1; width: auto !important; padding: 0 0 0 var(--edge); margin-top: calc(4 * var(--u)); line-height: calc(12 * var(--u)) !important; }
+}
+@media (min-width: 1000px) {
+  .bar.bar .s:has(.tn), #menu .toc.toc a:has(.tn) { display: grid; grid-template-columns: calc(20 * var(--u)) auto; } .bar.bar .tn, #menu .toc.toc .tn { width: auto; } #menu .toc.toc .i1 { padding-left: 0; } .bar.first .s.s { display: none; }
+}
+
+/* figures as on phones: the number in brackets above, the description under the picture, on the text's edge and no wider than the text (17 Dec). Delete this block to have both back in the left column */
+@media (min-width: 701px) {
+  .lab.ph, #fig1-2#fig1-2 .lab { display: block; } .lab.noph { display: none; } .figs .caption .noph, figcaption .noph { display: none; }
+  .f.figs.f { display: flex; flex-direction: column-reverse; align-items: flex-start; gap: calc(4 * var(--u)); margin-left: var(--edge0); }
+  .f.figs.f .caption.caption { position: static; max-width: var(--tw, calc(330 * var(--u))); } .caption.caption div + div { margin-top: calc(4 * var(--u)); }
+  .lab.lab { position: static; margin: 0 0 calc(4 * var(--u)); font-size: calc(7.5 * var(--u)); line-height: calc(9.375 * var(--u)); } .lab.lab :is(p, .l) { display: block; height: auto; line-height: inherit; text-align: left; } .f.figs.f > .lab { margin: 0; }
+  main { --edge0: var(--col, calc(var(--ax) * var(--u))); }
+}
+#p52 .caption > div { display: flex; flex-direction: column-reverse; }   /* its heading over its words */
+
+/* desktop: the menu's list at the chapters' size, as on phones; the header stays small (17 Dec) */
+@media (min-width: 1000px) {
+  #menu .toc.toc ul { font-size: calc(18 * var(--u)); line-height: calc(20 * var(--u)); letter-spacing: -.01em; font-weight: var(--accent); } #menu .toc.toc p { display: none; }
+  #menu .toc.toc a:has(.tn) { align-items: baseline; } #menu .toc.toc .tn { font-size: calc(9 * var(--u)); line-height: 1; letter-spacing: 0; }
+}
+
+/* quotes: the body's size and weight, standing in as far as the words of a numbered title; a line above, the name right under (17 Dec) */
+.quote#quote .f.f { --k: 10; position: static; width: auto; padding-left: 27px; font-weight: var(--body, 500); letter-spacing: .01em; text-align: left; text-wrap: wrap; } .quote#quote .f .gap.gap { margin-top: 0; } .quote#quote .l { display: inline; height: auto; margin: 0; white-space: normal; word-spacing: 0; text-align: left; line-height: inherit; } .quote#quote .h::after { content: none; }
+@media (min-width: 701px) {
+  .quote#quote { left: 0; height: auto; margin: 0 0 calc(12 * var(--u0, var(--u))) var(--edge0); --u: var(--u0, calc(min(100cqw, var(--max)) / 595.28)); } .run:has(+ #quote) { display: block; margin-bottom: calc(12 * var(--u)); }
+  .quote#quote .f.f { max-width: var(--tw, calc(330 * var(--u))); padding-left: calc(20 * var(--u)); font-size: calc(9 * var(--u)); line-height: calc(12 * var(--u)); }
+}
+/* the song of the prologue and Pushkin's verse stand in the same way */
+#p2.run > p, #p16.run > p[lang=ru].tab { text-indent: 0; padding-left: 27px; } #p16.run > p[lang=ru].tab .l { margin-left: 0; } #p16.run > p:not([lang=ru]) + p[lang=ru].tab { margin-top: 18px; }
+@media (min-width: 701px) { #p2.run > p, #p16.run > p[lang=ru].tab { padding-left: calc(20 * var(--u)); } #p16.run > p:not([lang=ru]) + p[lang=ru].tab { margin-top: calc(12 * var(--u)); } }

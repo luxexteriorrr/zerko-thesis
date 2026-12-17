@@ -1,0 +1,65 @@
+n8-1	Adrian Frutiger, <i>Type Sign Symbol</i> (Zurich: ABC Verlag, 1980).
+n8-2	Jan Tschichold, <i>The New Typography: A Handbook for Modern Designers</i>, trans. Ruari McLean (Berkeley: University of California Press, 1995). Originally <i>Die neue Typographie</i> (Berlin, 1928).
+n8-3	Ben Wittner, Sascha Thoma, and Timm Hartmann, eds., <i>Bi-Scriptual: Typography and Graphic Design with Multiple Script Systems</i> (Salenstein: Niggli, 2019).
+n8-4	Gerry Leonidas, "Notes on Multi-Script Typeface Design," presentation at Granshan, 2014, slide 18, https://speakerdeck.com/gerryleonidas/notes-on-multi-script-typeface-design.
+n10-1	Anna Khorash, interview by author, 7 April 2026, transcript, Appendix 1.1.
+n10-2	Petr van Blokland, "Design Models," lecture at Bangkok International Typographic Symposium, Bangkok, 7 October 2016, YouTube video, 51:40, posted by Cadson Demak, https://www.youtube.com/watch?v=riWFl7KzNHI.
+n10-3	Maxim Zhukov, "The Peculiarities of Cyrillic Letterforms: Design Variation and Correlation in Russian Typefaces," <i>Typography Papers</i> 1 (1996).
+n10-4	Peter Biľak, "Typeface Design Beyond a Single Script," Typotheque, 3 May 2023, https://www.typotheque.com/articles/typeface-design-beyond-a-single-script (accessed 2 July 2026).
+n16-1	Vladimir Yefimov, <i>Grazhdanskiy shrift i kirillicheskiy Kish</i> [Civil type and Cyrillic Kis], 2nd ed. (Moscow: Shrift, 2021), 7.
+n16-2	Maxim Zhukov, "The Peculiarities of Cyrillic Letterforms: Design Variation and Correlation in Russian Typefaces," <i>Typography Papers</i> 1 (1996): 7.
+n16-3	Cited in Yefimov, <i>Grazhdanskiy shrift i kirillicheskiy Kish</i>, 7.
+n16-4	Fred Smeijers, <i>Counterpunch: Making Type in the Sixteenth Century, Designing Typefaces Now</i> (London: Hyphen Press, 1996).
+n16-5	Zhukov, "The Peculiarities of Cyrillic Letterforms," 8.
+n16-6	Abram Shitsgal, <i>Russkiy tipografskiy shrift</i> [Russian typographic type], 2nd ed. (Moscow: Kniga, 1985), 218–19.
+n16-7	Shitsgal, <i>Russkiy tipografskiy shrift</i>, 218–19.
+n16-8	Gerrit Noordzij, <i>The Stroke: Theory of Writing</i>, trans. Peter Enneson (London: Hyphen Press, 2005), 25.
+n16-9	Vladimir Yefimov, <i>Velikie shrifty: shest' iz tridtsati. Kniga pervaia: Istoki</i> [Great Typefaces: Six of Thirty. Book One: Origins] (Moscow: ParaType, 2006), 102.
+n24-1	Shitsgal, <i>Russkiy tipografskiy shrift</i>, 237.
+n24-2	Leonid Leonov, quoted in Konstantin Golovchenko, "Istoriya odnogo standarta" [History of One Standard], <i>Type Journal</i>, 10 September 2014, https://typejournal.ru/articles/ost-1337.
+n24-3	Shitsgal, <i>Russkiy tipografskiy shrift</i>, 239–40.
+n24-4	Roman Gornitsky, "Soyuz Grotesk," The Temporary State, 19 October 2017, http://letters.temporarystate.net/entry/1/ (accessed 29 June 2026).
+n24-5	Maxim Zhukov, "Towards an Open Layout: A Letter to Volodya Yefimov," <i>Type: A Journal of the Association Typographique Internationale</i> 1, no. 1 (Spring 1997): 23–45; letter dated New York, 15 September 1995, https://typejournal.ru/en/articles/A-Letter-To-Yefimov.
+n24-6	"Tekhnicheskaya estetika: epizody iz zhizni legendarnogo byulletenya," <i>Type Journal</i>, http://typejournal.ru/articles/tekhnicheskaya-estetika-episodes (accessed 29 June 2026). Masthead set in the Kurbatov/Zhukov Cyrillic Helvetica.
+n24-7	Zhukov, quoted in Gornitsky, "Soyuz Grotesk."
+n24-8	Zhukov, quoted in Gornitsky, "Soyuz Grotesk."
+n30-1	Christoph Koeberlin, "Latin Character Sets," GitHub repository, https://github.com/koeberlin/Latin-Character-Sets (accessed 20 June 2026).
+n30-2	Abram Shitsgal, <i>Russkiy tipografskiy shrift</i> [Russian typographic type], 2nd ed. (Moscow: Kniga, 1985), [179].
+n30-3	Grilli Type, GT Eesti specimen (2016). Coverage taken from Grilli's published count, as no font file beyond the trial was obtained.
+n30-4	Charly Derouault, "Europa," diploma project, ECAL (École cantonale d'art de Lausanne), 2022, https://ecal.ch/en/feed/projects/7103/europa/ (accessed 20 June 2026).
+n30-5	Rosetta Type Foundry, Hyperglot, version 0.8.1, https://hyperglot.rosettatype.com/ (accessed 20 June 2026). Full per-face runs and language lists in Appendix 1.2.
+n30-6	Charly Derouault, Europa Prima (Production Type, 2025), trial release.
+n30-7	Vladimir Yefimov, Alexander Tarbeev, Olga Chaeva, and Manvel Shmavonyan, Pragmatica (ParaType, 1989; digital release © ParaGraph 1990 / ParaType 1998).
+n30-8	Google Fonts, "GF Glyph Sets," GitHub repository, https://github.com/googlefonts/glyphsets (accessed 20 June 2026).
+n42-1	Maxim Zhukov, "The Peculiarities of Cyrillic Letterforms: Design Variation and Correlation in Russian Typefaces," <i>Typography Papers</i> 1 (1996).
+n42-2	Fred Smeijers, <i>Counterpunch: Making Type in the Sixteenth Century, Designing Typefaces Now</i> (London: Hyphen Press, 1996).
+n42-3	Vladimir Yefimov, <i>Grazhdanskiy shrift i kirillicheskiy Kish</i> [Civil type and Cyrillic Kis], 2nd ed. (Moscow: Shrift, 2021), appendix. English version: "Civil Type and Kis Cyrillic," <i>Type Journal</i>, https://typejournal.ru/en/articles/Civil-Type (accessed 5 July 2026).
+n48-1	Charles Bigelow and Kris Holmes, "The Design of a Unicode Font," <i>Electronic Publishing</i> 6, no. 3 (1993): 289–305.
+n48-2	Titus Németh, "'Harmonised Type Design' Revisited," in <i>Digital Fonts and Reading</i>, ed. Mary C. Dyson and Ching Y. Suen (Singapore: World Scientific, 2016), 150–72.
+n48-3	Cited in Németh, "'Harmonised Type Design' Revisited."
+n48-4	Leonidas, "Notes on Multi-Script Typeface Design," slide 18.
+n48-5	Anna Khorash, interview by author, 7 April 2026, [12:12], transcript, Appendix 1.1.
+n48-6	John Hudson, "Same Difference: Two Scripts, One Type Design," lecture slide deck, Tiro Typeworks, https://www.tiro.com/John/SameDifference2-DECK.pdf (accessed 14 July 2026).
+n48-7	Measurements from the correlate tool (per §2.2): four fonts, 1000-unit em, trial builds where noted.
+n54-1	Walter Tracy, <i>Letters of Credit: A View of Type Design</i> (London: Gordon Fraser, 1986).
+n54-2	Huerta Tipográfica, HT Letterspacer (spacing software for Glyphs), https://github.com/huertatipografica/HTLetterspacer.
+n54-3	Anna Khorash, interview by author, 7 April 2026, [42:11], transcript, Appendix 1.1.
+n54-4	Ilya Ruderman, interviewed by Eugene Yukechev, <i>Type Journal</i>, 19 June 2015, https://typejournal.ru/en/articles/Ilya-Ruderman-Interview.
+n54-5	George Sadek and Maxim Zhukov, <i>Typographia Polyglotta</i> (New York: ATypI / Cooper Union, 1997).
+n54-6	Peter Biľak, "Typeface Design Beyond a Single Script," Typotheque, 3 May 2023, https://www.typotheque.com/articles/typeface-design-beyond-a-single-script (accessed 2 July 2026). The grey-value tool built for this research is modelled on the density measure described there.
+n54-7	Just van Rossum and Frederik Berlaen, DrawBot, https://www.drawbot.com/.
+n54-8	Density control, grey-value tool, UDHR Article 1, ppem 500, 5 July 2026: Zerko +0.05, Europa Prima +0.05, Pragmatica +0.06, GT Eesti −0.02.
+n60-1	Jonathan Ellery, <i>Political Symbols</i> (London: Browns Editions, 2014).
+n60-2	Beatrice Warde, "The Crystal Goblet, or Why Printing Should Be Invisible" (1930), in <i>The Crystal Goblet: Sixteen Essays on Typography</i> (London: Sylvan Press, 1955).
+n60-3	Robin Kinross, "The Rhetoric of Neutrality," <i>Design Issues</i> 2, no. 2 (1985): 18–30.
+n60-4	Ian Anderson, <i>A–Z of The Designers Republic™</i> (Sheffield: The People's Bureau for Consumer Information, 2019).
+n60-5	Mark Wigley, <i>White Walls, Designer Dresses: The Fashioning of Modern Architecture</i> (Cambridge, MA: MIT Press, 1995).
+n60-6	Mark Fisher, <i>Capitalist Realism: Is There No Alternative?</i> (Winchester: Zero Books, 2009).
+n60-7	Yefimov, <i>Grazhdanskiy shrift i kirillicheskiy Kish</i>, 7.
+n60-8	Leonidas, "Notes on Multi-Script Typeface Design," slide 18.
+n60-9	Eve Tuck and K. Wayne Yang, "Decolonization Is Not a Metaphor," <i>Decolonization: Indigeneity, Education &amp; Society</i> 1, no. 1 (2012): 1–40.
+n60-10	Vladimir Yefimov, Kis (Moscow: ParaType, 2001), https://www.paratype.com/fonts/pt/kis.
+n60-11	Noordzij, <i>The Stroke</i>, 25.
+n60-12	On Galina Bannikova's typefaces (Polygraphmash, 1946–51), see Shitsgal, <i>Russkiy tipografskiy shrift</i>.
+n60-13	Titus Németh, "'Harmonised Type Design' Revisited," in <i>Digital Fonts and Reading</i>, ed. Mary C. Dyson and Ching Y. Suen (Singapore: World Scientific, 2016), 150–72.
+n60-14	"Putin Signs Watered-Down Version of Russian Language Protection Law," <i>The Moscow Times</i>, 24 June 2025, https://www.themoscowtimes.com/2025/06/24/putin-signs-watered-down-version-of-russian-language-protection-law-a89557.

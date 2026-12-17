@@ -7,16 +7,16 @@
 @font-face { font-family: Zerko; src: url(fonts/zerko-black.woff2); font-weight: 900; ascent-override: 80%; descent-override: 20%; line-gap-override: 0%; }
 
 /* --u is one InDesign point: the A4 page (595.28 pt) fills the window, up to 1300 px */
-:root { --ink: #231f20; --max: 1300px; }
+:root { --accent: 700; --ink: #231f20; --grey: #9e9e9e; --cream: #eee6d4; --max: 1300px; }
 * { box-sizing: border-box; }
 html { background: #fff; -webkit-text-size-adjust: 100%; }
 /* .99, not 1: browsers thin a solid colour, and the tightened word spaces would then show as darker slivers */
-::selection { background: rgb(232 205 201 / .99); }
+::selection { background: rgb(238 230 212 / .99); color: #231f20; }
 body { margin: 0; color: var(--ink); font-family: Zerko, sans-serif; container-type: inline-size; -webkit-font-smoothing: antialiased; }
 main { max-width: var(--max); margin: auto; --u: calc(min(100cqw, var(--max)) / 595.28); }
 p { margin: 0; }
 a { color: inherit; text-decoration: none; }
-a:hover { color: #47657a; }
+a:hover { color: #706d6e; }
 p:target { scroll-margin-top: 40vh; }
 
 /* a page of the book, closed up to its content: --top is where that starts on the page, --h its height with the gap below */
@@ -31,7 +31,7 @@ img.f { height: auto; }
 
 /* the bar runs the full window; the section name stands on the text's edge */
 :root { --bar: 64px; }
-.bar, #menu { font: 700 clamp(16px, 1.6vw, 23px)/1.25 Zerko, sans-serif; }
+.bar, #menu { font: var(--accent) clamp(16px, 1.6vw, 23px)/1.25 Zerko, sans-serif; }
 /* no fill: white type in difference reads black on the page and light over dark pictures; it needs body's own white to blend with */
 body { background: #fff; }
 .bar { position: sticky; top: 0; z-index: 2; color: #fff; mix-blend-mode: difference; pointer-events: none; height: var(--bar); margin: 0 0 20px; } .bar > * { pointer-events: auto; } .bar a:hover { color: inherit; }
@@ -40,12 +40,12 @@ body { background: #fff; }
 .bar .s { left: max(50% - min(100cqw, var(--max)) * .1473, 18px + 17.5em); }
 .bar .m, #menu .m { right: 18px; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
-:focus-visible { outline: 2px solid #47657a; outline-offset: 3px; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 #menu { --w: min(100vw, var(--max)); --in: calc((100vw - var(--w)) / 2); position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
-  margin: 0; padding: 0; border: 0; overflow: auto; background: #503c29; color: #d3a6a1; }
+  margin: 0; padding: 0; border: 0; overflow: auto; background: var(--grey); color: var(--cream); }
 #menu ul { list-style: none; margin: 0; padding: 18px 0 40px calc(var(--in) + var(--w) * .5053); }
 #menu li.gap { height: .7em; } #menu .i1 { padding-left: 2em; } #menu .i2 { padding-left: 4em; font-weight: 500; }
-#menu span { opacity: .5; } #menu a:hover { color: #eee6d4; }
+#menu a:hover { color: inherit; text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .15em; }
 
 /* the note you are on, where notes sit in the book: foot of the left column */
 #note { position: fixed; z-index: 2; left: max(0px, calc((100vw - var(--max)) / 2)); bottom: 0; width: calc(min(100vw, var(--max)) * .4852);
@@ -71,7 +71,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .s7 { --s: 7; } .s15 { --s: 15; } .s92 { --s: 92; }
 .s7-5 { --s: 7.5; } .s8 { --s: 8; } .s9 { --s: 9; } .s9-6 { --s: 9.6; } .s10 { --s: 10; } .s12 { --s: 12; } .s13 { --s: 13; }
 .s20 { --s: 20; } .s22 { --s: 22; } .s30 { --s: 30; } .s34 { --s: 34; } .s64 { --s: 64; } .s68 { --s: 68; } .s120 { --s: 120; }
-.w100 { font-weight: 100; } .w300 { font-weight: 300; } .w400 { font-weight: 400; } .w500 { font-weight: 500; } .w700 { font-weight: 700; } .w900 { font-weight: 900; }
+.w100 { font-weight: 100; } .w300 { font-weight: 300; } .w400 { font-weight: 400; } .w500 { font-weight: 500; } .w700 { font-weight: var(--accent); } :is(#p32 .keep, #p33 .w700, #p34 .w700, #p53 .f).w700 { font-weight: 700; }   /* the specimens keep their true Bold */ .w900 { font-weight: 900; }
 .k00 { --k: 0; } .k5 { --k: 5; } .k10 { --k: 10; } .k20 { --k: 20; } .k25 { --k: 25; } .k50 { --k: 50; } .kn10 { --k: -10; } .kn20 { --k: -20; } .kn40 { --k: -40; }
 /* running text: +10 for the screen (the book sets it at 0, translations at 5); tighter minimum word space so every line still fits */
 .f.w500.s9, .f.k5.chain { --k: 10; }
@@ -146,7 +146,7 @@ i { font-style: normal; display: inline-block; transform: skewX(-12deg); transfo
   i, .fn, .no { text-indent: 0; }
   .f:not(.keep) .gap { margin-top: 1em; }
   .chain { display: contents; }
-  .who, .who.right { position: static; display: block; text-indent: 0; font-weight: 700; margin-top: .7em; }
+  .who, .who.right { position: static; display: block; text-indent: 0; font-weight: var(--accent); margin-top: .7em; }
   #p26, #p27 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding-top: 0; }
   #p26 img, #p27 img { margin: 0; }
   #p27 div.f { grid-column: 1 / -1; }
