@@ -54,10 +54,10 @@ by_id = {m[1]: s for s in secs if (m := re.search(r'<section[^>]* id="(p\d+)"', 
 
 TITLE = re.compile(r'<(div|nav)( id="[^"]*")? class="side (?!verse|fnote)([^"]*)"(.*?)</\1>\n?', re.S)
 ALONE = ('id="p58"', 'id="p63"')   # out of the book's order: they do not belong to the title before them
-# the opening screen is set like a cover: who made it, the title and what it is on white, a pink band, then the boy drawn in pencil on the page's grey; the rest of the credits follow it, without a title
+# the opening screen: the figure of the book's cover and who made it; the rest of the credits follow it, without a title
 para = lambda i: re.findall(r'<p[ >].*?</p>', TITLE.sub('', by_id[i]), re.S)
 made = para('p1'); assert len(made) == 10
-OPEN = '<section id="open">\n<div class="top"><p class="author">Kirill Konstantinov</p>\n<h1>Script Parity as a Design Condition</h1>\n<p class="what">MRes Communication Design thesis</p></div>\n<div class="blk"><img src="img/cover-boy.webp" width="2400" height="1139" alt="">\n<p class="rca">Royal College of Art<br>2025–26</p></div>\n</section>'
+OPEN = '<section id="open">\n<img src="img/cover-figure.svg?cream" width="1422" height="637" alt="">\n<div class="made">' + '\n'.join(made[:4]).replace('Written and designed by ', '') + '</div>\n</section>'
 READ = '<section class="f run s9-6" id="read">\n<p><a href="#p2">Read the thesis</a></p>\n</section>'
 OWN = '<div class="side own w700 s9-6 ph"><p><span class="l">%s</span></p></div>\n'
 gl = [x for x in made[4:] if 'Glossary provides' in x]; assert len(gl) == 1
