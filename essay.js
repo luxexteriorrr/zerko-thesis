@@ -9,6 +9,7 @@ const bar = document.querySelector('.bar');
 const where = () => {
   const s = stops.filter(([e]) => e.offsetHeight && e.getBoundingClientRect().top < innerHeight * (innerWidth > 700 ? 0.4 : 0.2)).pop();
   const first = !!open && !s; bar.classList.toggle('first', first);   // the opening and the colophon under it: the bar keeps the thesis's title
+  bar.classList.toggle('cover', !!open && open.getBoundingClientRect().bottom > bar.offsetHeight);   // while the cover itself is under the bar
   const t = first ? bar.querySelector('.t').textContent : (s || stops[0])[1];   // with the number in its column
   if (now.innerHTML !== t) now.innerHTML = t;
 };
